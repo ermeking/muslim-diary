@@ -32,6 +32,9 @@ const PATH = [
   {"page": "pokayanie", "ru": "Покаяние", "ky": "Тообо", "chapters": [["chto", "Простит ли меня Аллах", "Аллах мени кечиреби"], ["shagi", "Как покаяться", "Кантип тообо кылуу керек"], ["lyudi", "Если пострадал человек", "Адам жабыркаса"], ["snova", "Если грех повторяется", "Күнөө кайталанса"], ["dolgi", "Пропущенные намазы и посты", "Калган намаздар жана орозолор"], ["primery", "Те, кто начал заново", "Кайрадан баштагандар"], ["potom", "Как жить после", "Андан кийин кантип жашоо керек"], ["voprosy", "Частые вопросы", "Көп берилүүчү суроолор"]]},
   {"page": "smert", "ru": "Смерть и вечная жизнь", "ky": "Өлүм жана түбөлүк жашоо", "chapters": [["chto", "Что такое смерть", "Өлүм деген эмне"], ["provody", "Как проводить близкого", "Жакын адамды узатуу"], ["gore", "Как пережить горе", "Кайгыны кантип көтөрүү керек"], ["mogila", "Что будет в могиле", "Көрдө эмне болот"], ["sud", "Судный день", "Кыямат күнү"], ["ray", "Рай", "Бейиш"], ["ad", "Ад", "Тозок"], ["gotovitsya", "Как готовиться", "Кантип даярдануу керек"], ["voprosy", "Частые вопросы", "Көп берилүүчү суроолор"]]},
   {"page": "fatiha", "ru": "Аль-Фатиха", "ky": "Фатиха сүрөсү", "sura": "1", "chapters": []},
+  {"page": "an-naba", "ru": "Ан-Наба", "ky": "Наба сүрөсү", "sura": "78", "chapters": []},
+  {"page": "an-naziat", "ru": "Ан-Назиат", "ky": "Назиат сүрөсү", "sura": "79", "chapters": []},
+  {"page": "abasa", "ru": "Абаса", "ky": "Абаса сүрөсү", "sura": "80", "chapters": []},
   {"page": "at-takvir", "ru": "Ат-Таквир", "ky": "Таквир сүрөсү", "sura": "81", "chapters": []},
   {"page": "al-infitar", "ru": "Аль-Инфитар", "ky": "Инфитар сүрөсү", "sura": "82", "chapters": []},
   {"page": "al-mutaffifin", "ru": "Аль-Мутаффифин", "ky": "Мутаффифин сүрөсү", "sura": "83", "chapters": []},
@@ -79,5 +82,5 @@ const GROUPS = [
   {"ru": "Пост и Рамадан", "ky": "Орозо жана Рамазан", "pages": ["post", "ramadan"]},
   {"ru": "Закят, хадж и курбан", "ky": "Зекет, ажылык жана курман", "pages": ["zakyat", "hadzh", "prazdniki"]},
   {"ru": "Каждый день", "ky": "Күн сайын", "pages": ["halal", "semya", "nrav", "pokayanie", "smert"]},
-  {"ru": "Суры", "ky": "Сүрөлөр", "pages": ["fatiha", "at-takvir", "al-infitar", "al-mutaffifin", "al-inshikak", "al-buruj", "at-tarik", "al-ala", "al-gashiya", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alyak", "al-kadr", "al-bayyina", "az-zalzala", "al-adiyat", "al-karia", "at-takasur", "al-asr", "al-humaza", "al-fil", "quraysh", "al-maun", "kausar", "kafirun", "an-nasr", "al-masad", "ihlas", "falyak", "an-nas"], "page": "sury"},
+  {"ru": "Суры", "ky": "Сүрөлөр", "pages": ["fatiha", "an-naba", "an-naziat", "abasa", "at-takvir", "al-infitar", "al-mutaffifin", "al-inshikak", "al-buruj", "at-tarik", "al-ala", "al-gashiya", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alyak", "al-kadr", "al-bayyina", "az-zalzala", "al-adiyat", "al-karia", "at-takasur", "al-asr", "al-humaza", "al-fil", "quraysh", "al-maun", "kausar", "kafirun", "an-nasr", "al-masad", "ihlas", "falyak", "an-nas"], "page": "sury"},
 ];
