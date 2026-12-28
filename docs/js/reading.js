@@ -1,7 +1,7 @@
 const undo = {}; // записи до нажатия, чтобы можно было отменить
 
-function renderAyah(section, focus) {
-  const id = section.dataset.ayah;
+function renderSura(section, focus) {
+  const id = section.dataset.sura;
   const box = section.querySelector('.act');
   const days = progress.daysLeft(id);
   box.replaceChildren();
@@ -14,7 +14,7 @@ function renderAyah(section, focus) {
     btn.addEventListener('click', () => {
       undo[id] = { record: progress.all()[id] };
       progress.mark(id);
-      renderAyah(section, true);
+      renderSura(section, true);
     });
     box.append(btn);
   } else {
@@ -30,7 +30,7 @@ function renderAyah(section, focus) {
       btn.addEventListener('click', () => {
         progress.restore(id, undo[id].record);
         delete undo[id];
-        renderAyah(section, true);
+        renderSura(section, true);
       });
       box.append(btn);
     }
@@ -38,7 +38,7 @@ function renderAyah(section, focus) {
   if (focus) box.querySelector('button')?.focus({ preventScroll: true });
 }
 
-const renderAll = () => document.querySelectorAll('.ayah').forEach(s => renderAyah(s));
+const renderAll = () => document.querySelectorAll('.sura').forEach(s => renderSura(s));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
 addEventListener('pageshow', renderAll);
 renderAll();

@@ -1,5 +1,5 @@
 // Прогресс хранится только в браузере пользователя, регистрация не нужна.
-// Запись: { "1:2": { due: "2026-12-31", count: 1 } }, ключ "сура:аят", due — день повтора.
+// Запись: { "1": { due: "2026-12-31", count: 1 } }, ключ — номер суры, due — день повтора.
 const FIRST_REPEAT_DAYS = 3; // после «Выучил»
 const NEXT_REPEAT_DAYS = 5;  // после каждого «Повторить»
 
@@ -32,6 +32,20 @@ const progress = {
     return Math.max(0, Math.round((parseDay(record.due) - parseDay(addDays(0))) / 864e5));
   },
 };
+
+// Раньше прогресс считался по аятам Аль-Фатихи, ключи "1:1" … "1:7". Если были выучены все семь,
+// сура считается выученной, а повтор назначается на самый ранний из их дней.
+(function fromAyahs() {
+  const data = progress.all();
+  const keys = Object.keys(data).filter(k => k.includes(':'));
+  if (!keys.length) return;
+  const old = keys.map(k => data[k]);
+  keys.forEach(k => delete data[k]);
+  if (!data['1'] && old.length === 7) {
+    data['1'] = { due: old.map(r => r.due).sort()[0], count: Math.min(...old.map(r => r.count)) };
+  }
+  progress.save(data);
+})();
 
 // Дни считаются по местному календарю: повтор наступает в полночь, а не через 24 часа.
 function addDays(n) {

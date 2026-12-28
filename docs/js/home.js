@@ -1,16 +1,19 @@
-const FATIHA = [1, 2, 3, 4, 5, 6, 7].map(n => '1:' + n);
+// Суры, которые можно учить. Название берётся из текстов страницы.
+const SURAS = [{ id: '1', href: 'fatiha.html', name: 'a1t' }];
 
 function render() {
   const t = applyLang();
-  const days = FATIHA.map(id => progress.daysLeft(id));
-  const learned = days.filter(d => d !== null).length;
-  const due = days.filter(d => d === 0).length;
-  document.getElementById('hero-new').hidden = learned > 0;
-  document.getElementById('hero-learner').hidden = learned === 0;
-  document.getElementById('due-text').textContent = t.due(due);
-  document.getElementById('due-btn').textContent = t.dueBtn(due);
-  document.getElementById('progress-text').textContent = t.progress(learned);
-  document.querySelectorAll('#dots span').forEach((el, i) => el.classList.toggle('on', i < learned));
+  const learned = SURAS.map(s => ({ ...s, days: progress.daysLeft(s.id) }))
+    .filter(s => s.days !== null)
+    .sort((a, b) => a.days - b.days);
+  document.getElementById('hero-new').hidden = learned.length > 0;
+  document.getElementById('hero-learner').hidden = learned.length === 0;
+  if (!learned.length) return;
+  const due = learned.filter(s => s.days === 0).length;
+  document.getElementById('due-text').textContent = t.status(due, learned[0].days);
+  document.getElementById('due-btn').textContent = t.btn(due);
+  document.getElementById('due-btn').href = learned[0].href;
+  document.getElementById('progress-text').textContent = t.learned(learned.map(s => t[s.name]));
 }
 
 document.addEventListener('langchange', render);

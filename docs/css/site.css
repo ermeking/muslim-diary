@@ -59,9 +59,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero h1 { max-width: 330px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
 .lead { margin: 12px 0 24px; color: var(--muted); }
 .progress-text { margin: 22px 0 10px; font-size: 16px; color: var(--muted); }
-.dots { display: flex; gap: 6px; }
-.dots span { width: 26px; height: 6px; border-radius: 3px; background: var(--line); }
-.dots .on { background: var(--gold); }
 .quick { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: 18px; }
 .quick a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 
@@ -82,18 +79,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reading { padding: 20px var(--side) 60px; }
 .reading h1 { margin-bottom: 8px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
 .note { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.ayah { padding-bottom: 34px; }
-.ayah p { margin: 0 0 6px; }
-.ayah .ar { font: 400 30px/1.85 "Amiri", "Scheherazade New", serif; }
-.ayah .tl { font-size: 18px; line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; }
-.ayah .ru { margin-bottom: 14px; font-size: 16px; color: var(--muted); }
+.sura { padding-bottom: 28px; }
+.sura p { margin: 0 0 18px; }
+.sura .ar { font: 400 30px/2 "Amiri", "Scheherazade New", serif; }
+.sura .tl { font-size: 18px; line-height: 1.55; font-weight: 500; overflow-wrap: anywhere; }
+.sura .ru { margin-bottom: 22px; font-size: 17px; color: var(--muted); }
 .act { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; min-height: 46px; font-size: 15px; color: var(--muted); }
 .act .btn { font-size: 17px; }
 .undo { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Омовение и порядок намаза */
 .reading section { padding-top: 48px; }
-.reading .ayah { padding-top: 0; }
+.reading .sura { padding-top: 0; }
 .reading h2 { margin-bottom: 12px; font-size: 28px; line-height: 1.15; letter-spacing: -.015em; }
 .reading h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; }
 .guide { --num: #6b4512; }
@@ -145,7 +142,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .foot { margin-top: 80px; padding-bottom: 48px; }
   .reading { max-width: 564px; padding: 16px 0 80px var(--side); }
   .reading h1 { font-size: 42px; }
-  .ayah .ar { font-size: 34px; }
+  .sura .ar { font-size: 34px; }
   .guide .reading { max-width: 604px; }
   .guide h1 { font-size: 46px; }
   .guide h2 { font-size: 32px; }
