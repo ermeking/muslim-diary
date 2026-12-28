@@ -91,6 +91,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .note { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .sura { padding-bottom: 36px; }
 .sura .ar { margin: 28px 0 32px; font: 400 25px/1.95 "Amiri", "Scheherazade New", serif; }
+.guide .sura p.ar { margin: 28px 0 32px; font-size: 25px; line-height: 1.95; }
+.guide .sura p.basmala { margin-bottom: -20px; }
+.about h2:not(:first-child) { margin-top: 30px; }
 .sura .tl, .sura .ru { margin-bottom: 32px; }
 .sura .tl p, .sura .ru p { margin: 0 0 12px; }
 .sura .tl { font-size: 18px; line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; }
@@ -304,7 +307,8 @@ button.row { width: 100%; border-width: 1px 0 0; border-style: solid; background
   .foot { margin-top: 80px; padding-bottom: 48px; }
   .reading { max-width: 564px; padding: 16px 0 80px var(--side); }
   .reading h1 { font-size: 42px; }
-  .sura .ar { font-size: 28px; }
+  .guide .sura { max-width: 500px; }
+  .guide .sura p.ar { font-size: 28px; }
   .guide .reading { max-width: 604px; }
   .guide h1 { font-size: 46px; }
   .guide h2 { font-size: 36px; }

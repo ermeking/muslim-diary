@@ -20,7 +20,9 @@ function renderSuras(focusId) {
   const list = $('sura-list');
   if (!list) return;
   const t = text();
-  list.replaceChildren(...SURAS.map(sura => {
+  // Учат по одной: видны выученные суры и следующая за ними
+  const next = SURAS.find(s => progress.daysLeft(s.id) === null);
+  list.replaceChildren(...SURAS.filter(s => s === next || progress.daysLeft(s.id) !== null).map(sura => {
     const left = progress.daysLeft(sura.id);
     const name = sura[document.documentElement.lang];
     const row = el('li', { className: 'sura-row' }, el('div', {},

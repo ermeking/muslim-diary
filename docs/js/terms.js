@@ -40,7 +40,7 @@ const OWN = {
   'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], dzhanaza: ['janazah'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
-const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done, .pager, .year, small';
+const PLAIN = 'a, button, h1, h2, h3, blockquote, .sura, .ar, .tl, .note, .must, .done, .pager, .year, small';
 
 // Название темы в кавычках, например «Четыре мазхаба», ведёт на её страницу
 const topicName = text => text.replace(/\u200e/g, '').replace(/\s+/g, ' ').trim().toLowerCase();

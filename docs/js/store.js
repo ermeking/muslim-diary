@@ -16,7 +16,14 @@ const store = {
 };
 
 // Суры, которые можно учить. id — номер суры в Коране
-const SURAS = [{ id: '1', href: 'fatiha.html', ru: 'Аль-Фатиха', ky: 'Фатиха сүрөсү' }];
+const SURAS = [
+  { id: '1', href: 'fatiha.html', ru: 'Аль-Фатиха', ky: 'Фатиха сүрөсү' },
+  { id: '108', href: 'kausar.html', ru: 'Аль-Каусар', ky: 'Каусар сүрөсү' },
+  { id: '112', href: 'ihlas.html', ru: 'Аль-Ихлас', ky: 'Ихлас сүрөсү' },
+  { id: '113', href: 'falyak.html', ru: 'Аль-Фаляк', ky: 'Фалак сүрөсү' },
+  { id: '114', href: 'an-nas.html', ru: 'Ан-Нас', ky: 'Нас сүрөсү' },
+  { id: '103', href: 'al-asr.html', ru: 'Аль-Аср', ky: 'Аср сүрөсү' },
+];
 
 // md.progress: { "1": { due: "2026-12-31", count: 2, learned: "2026-12-23", repeats: ["2026-12-26"] } }
 // due — день повтора, count — «Выучил» и все повторы. У старых записей дат learned и repeats может не быть.
