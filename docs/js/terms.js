@@ -29,7 +29,10 @@ const FORMS = {
   sana: /сан(?:а|у|ой)|сананы/iu, tashahhud: /ташаххуд\p{L}*|аттахият\p{L}*/iu, qunut: /кунут\p{L}*/iu,
   jamaat: /джамаат\p{L}*|жамаат\p{L}*/iu, iqamah: /икамат\p{L}*|камат\p{L}*/iu, khutbah: /хутб\p{L}*|кутба\p{L}*/iu,
   // «айт» по-кыргызски ещё и «скажи»
-  eid: /Айт намаз\p{L}*|(?:Орозо|Курман) айт(?:та|тын|та)?/u, tarawih: /таравих\p{L}*/iu, janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
+  eid: /Айт намаз\p{L}*|(?:Орозо|Курман) айт(?:та|тын|та)?/u, tarawih: /таравих\p{L}*/iu,
+  suhur: /сухур\p{L}*|саарлы[кг]\p{L}*/iu, iftar: /ифтар\p{L}*|ооз ач\p{L}*/iu, kaffara: /каффар\p{L}*/iu,
+  fidya: /фидь\p{L}*|фидия\p{L}*/iu, itikaf: /итикаф\p{L}*|этикаф\p{L}*/iu, fitr: /фитр-садак\p{L}*|битир садага\p{L}*/iu,
+  janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
 // Слово, которому посвящена вся страница, на ней не подсвечивается
@@ -38,7 +41,7 @@ const OWN = {
   namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab', 'imam'],
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
-  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], dzhanaza: ['janazah'],
+  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], dzhanaza: ['janazah'],
   'zikr-dua': ['zikr', 'dua'], 'dua-den': ['dua', 'zikr'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
@@ -52,7 +55,7 @@ TOPICS['суры'] = TOPICS['сүрөлөр'] = 'sury.html';
 TOPICS['мой дневник'] = TOPICS['менин күндөлүгүм'] = 'diary.html';
 
 function linkTopics() {
-  document.querySelectorAll('.reading section').forEach(section => {
+  document.querySelectorAll('.reading section, .reading > p').forEach(section => {
     const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(PLAIN)) nodes.push(walker.currentNode);
