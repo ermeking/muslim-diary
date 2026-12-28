@@ -20,7 +20,10 @@ const PATH = [
   {"page": "dzhanaza", "ru": "Джаназа", "ky": "Жаназа намазы", "chapters": [["chto", "Что нужно знать", "Эмнени билүү керек"], ["poryadok", "Четыре такбира", "Төрт такбир"], ["rebenok", "Если умер ребёнок", "Бала каза болсо"], ["voprosy", "Если вы растерялись", "Эгер эмне кыларыңызды билбесеңиз"]]},
   {"page": "fatiha", "ru": "Аль-Фатиха", "ky": "Фатиха сүрөсү", "sura": "1", "chapters": []},
   {"page": "al-asr", "ru": "Аль-Аср", "ky": "Аср сүрөсү", "sura": "103", "chapters": []},
+  {"page": "al-humaza", "ru": "Аль-Хумаза", "ky": "Хумаза сүрөсү", "sura": "104", "chapters": []},
+  {"page": "al-fil", "ru": "Аль-Филь", "ky": "Фил сүрөсү", "sura": "105", "chapters": []},
   {"page": "quraysh", "ru": "Курайш", "ky": "Курайш сүрөсү", "sura": "106", "chapters": []},
+  {"page": "al-maun", "ru": "Аль-Маун", "ky": "Маун сүрөсү", "sura": "107", "chapters": []},
   {"page": "kausar", "ru": "Аль-Каусар", "ky": "Каусар сүрөсү", "sura": "108", "chapters": []},
   {"page": "kafirun", "ru": "Аль-Кафирун", "ky": "Кафирун сүрөсү", "sura": "109", "chapters": []},
   {"page": "an-nasr", "ru": "Ан-Наср", "ky": "Наср сүрөсү", "sura": "110", "chapters": []},
@@ -37,5 +40,5 @@ const GROUPS = [
   {"ru": "Готовимся к намазу", "ky": "Намазга даярдык", "pages": ["pyat-namazov", "wudu", "adab", "devushkam"]},
   {"ru": "Намаз", "ky": "Намаз", "pages": ["namaz", "farz-sunna", "kaza"]},
   {"ru": "Особые намазы", "ky": "Өзгөчө намаздар", "pages": ["ayt", "taravih", "dzhanaza"]},
-  {"ru": "Суры", "ky": "Сүрөлөр", "pages": ["fatiha", "al-asr", "quraysh", "kausar", "kafirun", "an-nasr", "al-masad", "ihlas", "falyak", "an-nas"], "page": "sury"},
+  {"ru": "Суры", "ky": "Сүрөлөр", "pages": ["fatiha", "al-asr", "al-humaza", "al-fil", "quraysh", "al-maun", "kausar", "kafirun", "an-nasr", "al-masad", "ihlas", "falyak", "an-nas"], "page": "sury"},
 ];
