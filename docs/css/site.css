@@ -292,3 +292,6 @@ textarea::placeholder { color: inherit; opacity: .8; }
 @media (min-width: 900px) { .girls { margin: 72px 24px 0; padding: 40px; } }
 @media (hover: hover) { a:hover, button:hover { opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scene-night { transition: none; } }
+
+/* Глава по прямой ссылке открывается с самого верха, вместе с шапкой */
+.reading section[id] { scroll-margin-top: 100vh; }
