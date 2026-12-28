@@ -1,16 +1,7 @@
 const FATIHA = [1, 2, 3, 4, 5, 6, 7].map(n => '1:' + n);
 
 function render() {
-  const lang = prefs.get('lang') === 'ky' ? 'ky' : 'ru';
-  const t = TEXTS[lang];
-  document.documentElement.lang = lang;
-  document.title = t.title;
-  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
-  const btn = document.getElementById('lang');
-  btn.textContent = t.lang;
-  btn.setAttribute('aria-label', t.langl);
-  labelTheme();
-
+  const t = applyLang();
   const days = FATIHA.map(id => progress.daysLeft(id));
   const learned = days.filter(d => d !== null).length;
   const due = days.filter(d => d === 0).length;
@@ -22,10 +13,7 @@ function render() {
   document.querySelectorAll('#dots span').forEach((el, i) => el.classList.toggle('on', i < learned));
 }
 
-document.getElementById('lang').addEventListener('click', () => {
-  prefs.set('lang', prefs.get('lang') === 'ky' ? 'ru' : 'ky');
-  render();
-});
+document.addEventListener('langchange', render);
 
 const fade = () => document.documentElement.style.setProperty('--fade', Math.min(1, Math.max(0, scrollY / 140)));
 addEventListener('scroll', fade, { passive: true });
