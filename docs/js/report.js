@@ -17,8 +17,7 @@ function renderLearning() {
   const ui = UI[lang];
   const { read, total } = steps.count();
   $('learn-sum').textContent = isKy() ? 'Түшүнүктүү болгон бөлүмдөр: ' + total + ' ичинен ' + read + '.' : 'Понятно глав: ' + read + ' из ' + total + '.';
-  // Отдельная ветка «Девушкам и женщинам» видна, только если её открывали
-  $('learn-list').replaceChildren(...PATH.filter(b => !b.sura && (!b.side || steps.count(b).read)).map(b => {
+  $('learn-list').replaceChildren(...PATH.filter(b => !b.sura).map(b => {
     const n = steps.count(b);
     const state = n.read === n.total ? el('span', { className: 'ring on' }) : el('span', { className: 'row-count', textContent: ui.short(n.read, n.total) });
     if (n.read === n.total) {

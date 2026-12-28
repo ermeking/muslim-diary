@@ -29,25 +29,16 @@ const steps = {
   },
   visit(key) { store.write('last', key); },
   count(book) {
-    const list = this.list.filter(s => book ? s.book === book : !s.book.side);
+    const list = this.list.filter(s => !book || s.book === book);
     return { read: list.filter(s => this.isRead(s.key)).length, total: list.length };
   },
-  // Следующая тема пути. У отдельной ветки (side) её нет, и последняя тема ведёт к списку тем
-  nextBook(book) {
-    const next = PATH[PATH.indexOf(book) + 1];
-    return book.side || !next || next.side ? null : next;
-  },
+  // Следующая тема пути. После последней ссылка ведёт к списку тем
+  nextBook(book) { return PATH[PATH.indexOf(book) + 1] || null; },
   started() { return Boolean(store.read('last', '')) || this.count().read > 0; },
   // Куда вести по «Продолжить»: последняя открытая глава, а если она понятна, то ближайшая непройденная за ней
   resume() {
     const last = this.list.find(s => s.key === store.read('last', ''));
-    if (last?.book.side) {
-      const side = this.list.filter(s => s.book === last.book);
-      const next = side.slice(side.indexOf(last)).find(s => !this.isRead(s.key));
-      if (next) return next;
-    }
-    const main = this.list.filter(s => !s.book.side);
-    const from = Math.max(0, main.indexOf(last));
-    return [...main.slice(from), ...main.slice(0, from)].find(s => !this.isRead(s.key)) || null;
+    const from = Math.max(0, this.list.indexOf(last));
+    return [...this.list.slice(from), ...this.list.slice(0, from)].find(s => !this.isRead(s.key)) || null;
   },
 };
