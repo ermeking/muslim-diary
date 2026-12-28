@@ -32,6 +32,7 @@ const FORMS = {
   eid: /Айт намаз\p{L}*|(?:Орозо|Курман) айт(?:та|тын|та)?/u, tarawih: /таравих\p{L}*/iu,
   suhur: /сухур\p{L}*|саарлы[кг]\p{L}*/iu, iftar: /ифтар\p{L}*|ооз ач\p{L}*/iu, kaffara: /каффар\p{L}*/iu,
   fidya: /фидь\p{L}*|фидия\p{L}*/iu, itikaf: /итикаф\p{L}*|этикаф\p{L}*/iu, fitr: /фитр-садак\p{L}*|битир садага\p{L}*/iu,
+  nikah: /никях\p{L}*|нике(?!л)\p{L}*/iu, riba: /риб(?:ы|у|е|ой)|риба\p{L}*/iu,
   janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
@@ -41,7 +42,7 @@ const OWN = {
   namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab', 'imam'],
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
-  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], dzhanaza: ['janazah'],
+  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], halal: ['halal', 'haram'], dzhanaza: ['janazah'],
   'zikr-dua': ['zikr', 'dua'], 'dua-den': ['dua', 'zikr'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
@@ -53,6 +54,7 @@ const TOPICS = {};
 PATH.forEach(book => { TOPICS[topicName(book.ru)] = TOPICS[topicName(book.ky)] = book.page + '.html'; });
 TOPICS['суры'] = TOPICS['сүрөлөр'] = 'sury.html';
 TOPICS['мой дневник'] = TOPICS['менин күндөлүгүм'] = 'diary.html';
+TOPICS['основных словах'] = 'slova.html';
 
 function linkTopics() {
   document.querySelectorAll('.reading section, .reading > p').forEach(section => {
