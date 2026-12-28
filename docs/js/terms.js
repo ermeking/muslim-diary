@@ -6,15 +6,32 @@ const FORMS = {
   // «Сунна» с большой буквы — путь Пророка ﷺ, с маленькой — степень действия
   sunna: /Сунн(?:а|ы|у|е|ой)|Сунна\p{L}*/u, sunnat: /суннат\p{L}*|сунн(?:а|ы|у|е|ой)|сүннөт\p{L}*/u,
   fard: /фарз\p{L}*|парз\p{L}*/iu, wajib: /ваджиб\p{L}*|важиб\p{L}*/iu, mustahab: /мустаха[бп]\p{L}*/iu, mubah: /мубах\p{L}*/iu,
-  makruh: /макрух\p{L}*|макүрөө\p{L}*/iu, haram: /харам\p{L}*|арам\p{L}*/iu, halal: /халял\p{L}*|адал(?!ат)\p{L}*/iu,
+  makruh: /макрух\p{L}*|макүрөө\p{L}*/iu, haram: /харам\p{L}*|арам\p{L}*/iu, halal: /халял\p{L}*|адал(?!ат| эмгек)\p{L}*/iu,
   salah: /намаз\p{L}*/iu, rakaat: /ракаат\p{L}*|рекет\p{L}*/iu, ruku: /саджд\p{L}*|сажда\p{L}*|рукуу\p{L}*/iu,
   qibla: /кибл\p{L}*|кыбы?л\p{L}*/iu, azan: /азан\p{L}*/iu, gusl: /гусл\p{L}*|гусул\p{L}*|даарат\p{L}*/iu,
   dua: /дуа|дуба\p{L}*/iu, zikr: /зикр\p{L}*|зикир\p{L}*/iu, madhhab: /мазхаб\p{L}*/iu, awrah: /аврат\p{L}*/iu,
   mahram: /махрам\p{L}*/iu, salawat: /ﷺ\u200e?|салават\p{L}*/iu,
+  shahada: /шахад\p{L}*|келме(?:ни|си|нин|ден)?/iu, iman: /иман(?:а|у|е|ом)?|ыйман\p{L}*/iu, shirk: /ширк\p{L}*/iu,
+  angels: /ангел\p{L}*|периште\p{L}*/iu, jibril: /джибрил\p{L}*|жебирейил\p{L}*/iu,
+  // «Пророк» с большой буквы — это Мухаммад ﷺ, с маленькой — любой пророк
+  prophet: /пророк(?:а|у|и|ов|ам|ами|ах|ом|е)?|посланник\p{L}*|пайгамбар\p{L}*/u,
+  qiyama: /Судн\p{L}+ дн\p{L}+|Судный день|Кыямат\p{L}*(?: күн\p{L}*)?/u, zakat: /закят\p{L}*|зекет\p{L}*/iu,
+  ramadan: /рамадан\p{L}*|рамазан\p{L}*/iu, hajj: /хадж(?:а|у|е|ем)?|ажылык\p{L}*/iu, kaaba: /кааб(?:ы|у|е|ой)|кааба\p{L}*/iu,
+  witr: /витр\p{L}*/iu,
+  // по-кыргызски «каза болуу», «каза табуу» значит умереть
+  qada: /каза(?:сы\p{L}*|ны|нын|га|лар\p{L}*)?(?!\s+(?:бол|тап))/iu,
+  juma: /джум(?:а|ы|у|е)|жума намаз\p{L}*/iu, imam: /имам(?:а|у|ы|ом|е|ов|дан|дын|га|ды|дар\p{L}*)?/iu,
+  sahabi: /сподвижни\p{L}*|сахаб\p{L}*/iu, hijra: /хиджр\p{L}*|хижрат\p{L}*/iu, caliph: /халиф\p{L}*/iu,
+  hijab: /хиджаб\p{L}*|хижаб\p{L}*/iu, alayhi: /‘алейхис-саляям/iu, radiya: /радыйаллааху ‘анх\p{L}*/iu, rahima: /рахимахуллаах/iu,
 };
-// Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref
+// Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
 // Слово, которому посвящена вся страница, на ней не подсвечивается
-const OWN = { namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab'], uvazhenie: ['salawat'] };
+// (imam: в этих темах «имам» значит учёный или глава общины, а не тот, кто ведёт намаз)
+const OWN = {
+  namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab', 'imam'],
+  islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
+  prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
+};
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
 const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done, .pager, .year, small';
 
@@ -22,6 +39,7 @@ const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done,
 const topicName = text => text.replace(/\u200e/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const TOPICS = {};
 PATH.forEach(book => { TOPICS[topicName(book.ru)] = TOPICS[topicName(book.ky)] = book.page + '.html'; });
+TOPICS['мой дневник'] = TOPICS['менин күндөлүгүм'] = 'diary.html';
 
 function linkTopics() {
   document.querySelectorAll('.reading section').forEach(section => {
