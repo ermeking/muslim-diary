@@ -89,6 +89,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .reading { padding: 20px var(--side) 60px; }
 .reading h1 { margin-bottom: 8px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
+/* Длинное слово в заголовке («Пайгамбарлардын») помещается и на самом узком телефоне */
+@media (max-width: 359px) { .reading h1 { font-size: 30px; } }
 .note { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .sura { padding-bottom: 36px; }
 .sura .ar { margin: 28px 0 32px; font: 400 25px/1.95 "Amiri", "Scheherazade New", serif; }

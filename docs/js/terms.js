@@ -39,6 +39,8 @@ const FORMS = {
   mahr: /махр(?!ам)\p{L}*/iu, wali: /вали(?:сиз)?/iu, talaq: /талак\p{L}*/iu, iddah: /идд(?:ы|у|е|ой)|идда\p{L}*/iu,
   aqiqah: /акик(?:а|и|у|е|ой)|акыйка(?!т)\p{L}*/iu,
   sabr: /сабр(?:а|у|ом|е)?|сабыр\p{L}*/iu, gheebah: /гиб(?:а|ы|у|е|ой)|гыйбат\p{L}*/iu, tawbah: /тауб(?:а|ы|у|е|ой)|тообо\p{L}*/iu,
+  // «Курбан-байрам» и «Курман айт» — праздник, «курман болуу» — погибнуть, «курманы», «курманын» — ещё и формы слова «курма» (финик)
+  qurbani: /курбан(?:а|у|ом|е|ы)?(?!-)|курман(?:ды|дын|га|да|дан|ым|дар\p{L}*|дык\p{L}*)?(?!\s+(?:айт|бол))/iu, barzakh: /барзах\p{L}*/iu,
   janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
@@ -49,7 +51,7 @@ const OWN = {
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
   'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], halal: ['halal', 'haram'],
-  zakyat: ['zakat', 'sadaqa'], hadzh: ['hajj', 'umrah', 'ihram'], pokayanie: ['tawbah'], dzhanaza: ['janazah'],
+  zakyat: ['zakat', 'sadaqa'], hadzh: ['hajj', 'umrah', 'ihram'], pokayanie: ['tawbah'], prazdniki: ['qurbani', 'eid'], dzhanaza: ['janazah'],
   'zikr-dua': ['zikr', 'dua'], 'dua-den': ['dua', 'zikr'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
