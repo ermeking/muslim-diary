@@ -137,7 +137,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 blockquote { margin: 4px 0 18px; padding-left: 16px; border-left: 2px solid var(--line); }
 blockquote p { margin: 0; }
 blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
-.guide section > p:not(.note), .step-body > p, .sources p { margin: 0 0 16px; color: var(--muted); }
+.guide section > p:not(.note, .ar, .tl), .step-body > p, .sources p { margin: 0 0 16px; color: var(--muted); }
 .guide .intro { margin: 0 0 8px; }
 .guide .note { margin-bottom: 12px; font-size: 15px; }
 /* Страница как книга: оглавление, главы и листание. Что видно, решает data-view (ставит book.js) */
