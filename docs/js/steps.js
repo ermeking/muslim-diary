@@ -2,19 +2,19 @@
 const UI = {
   ru: {
     mark: 'Понятно, дальше', read: 'Понятно', undo: 'Снять отметку', start: 'Начать', resume: 'Продолжить', further: 'Дальше',
-    nextBook: 'Следующая тема', all: 'Все темы', video: 'Посмотреть видео', count: (n, total) => 'Понятно ' + n + ' из ' + total, short: (n, total) => n + ' из ' + total,
+    nextBook: 'Следующая тема', prevSura: 'Предыдущая', nextSura: 'Следующая', allSuras: 'Все суры', all: 'Все темы', video: 'Посмотреть видео', count: (n, total) => 'Понятно ' + n + ' из ' + total, short: (n, total) => n + ' из ' + total,
     close: 'Вернуться к чтению', dictionary: 'Открыть в словаре',
   },
   ky: {
     mark: 'Түшүнүктүү, кийинкиси', read: 'Түшүнүктүү', undo: 'Белгини алып салуу', start: 'Баштоо', resume: 'Улантуу', further: 'Кийинкиси',
-    nextBook: 'Кийинки тема', all: 'Бардык темалар', video: 'Видеону көрүү', count: (n, total) => 'Түшүнүктүү: ' + n + ' / ' + total, short: (n, total) => n + ' / ' + total,
+    nextBook: 'Кийинки тема', prevSura: 'Мурунку', nextSura: 'Кийинки', allSuras: 'Бардык сүрөлөр', all: 'Бардык темалар', video: 'Видеону көрүү', count: (n, total) => 'Түшүнүктүү: ' + n + ' / ' + total, short: (n, total) => n + ' / ' + total,
     close: 'Окуган жерге кайтуу', dictionary: 'Сөздүктөн ачуу',
   },
 };
 
 const steps = {
-  // Все шаги подряд. У суры нет глав, она пройдена, когда нажато «Выучил»
-  list: PATH.flatMap(b => b.sura
+  // Все шаги подряд. У суры нет глав, она пройдена, когда нажато «Выучил». Суры идут в том порядке, в каком их легче учить
+  list: [...PATH.filter(b => !b.sura), ...LEARN_ORDER.map(id => PATH.find(b => b.sura === id))].flatMap(b => b.sura
     ? [{ key: b.page, book: b, href: b.page + '.html', ru: b.ru, ky: b.ky }]
     : b.chapters.map(([id, ru, ky]) => ({ key: b.page + '#' + id, book: b, href: b.page + '.html#' + id, ru, ky }))),
   isRead(key) {

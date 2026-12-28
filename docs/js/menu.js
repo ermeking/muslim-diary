@@ -2,13 +2,13 @@
 const MENU = {
   ru: {
     title: 'Меню', close: 'Закрыть меню', find: 'Найти тему или слово', none: 'Ничего не нашлось. Попробуйте другое слово.',
-    home: 'Главная', diary: 'Мой дневник', report: 'Отчёт', chapters: 'Главы', word: 'Слово', topic: 'Тема',
-    lang: 'Язык', theme: 'Фон', light: 'Светлый', dark: 'Тёмный',
+    home: 'Главная', diary: 'Мой дневник', report: 'Отчёт', chapters: 'Главы', word: 'Слово', topic: 'Тема', sura: 'Сура',
+    lang: 'Язык', suras: 'Все суры и что значат номера', theme: 'Фон', light: 'Светлый', dark: 'Тёмный',
   },
   ky: {
     title: 'Меню', close: 'Менюну жабуу', find: 'Теманы же сөздү табуу', none: 'Эч нерсе табылган жок. Башка сөз менен издеп көрүңүз.',
-    home: 'Башкы бет', diary: 'Менин күндөлүгүм', report: 'Жыйынтык', chapters: 'Бөлүмдөр', word: 'Сөз', topic: 'Тема',
-    lang: 'Тил', theme: 'Фон', light: 'Жарык', dark: 'Караңгы',
+    home: 'Башкы бет', diary: 'Менин күндөлүгүм', report: 'Жыйынтык', chapters: 'Бөлүмдөр', word: 'Сөз', topic: 'Тема', sura: 'Сүрө',
+    lang: 'Тил', suras: 'Бардык сүрөлөр, номерлердин мааниси', theme: 'Фон', light: 'Жарык', dark: 'Караңгы',
   },
 };
 const CHEVRON = '<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
@@ -20,7 +20,7 @@ function openMenu(groupIndex) {
   const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
   const here = PATH.find(b => b.page === page);
   const ready = typeof GLOSSARY !== 'undefined';
-  let group = groupIndex ?? GROUPS.findIndex(g => g.pages.includes(page));
+  let group = groupIndex ?? GROUPS.findIndex(g => g.page === page || g.pages.includes(page));
   let topic = here && !here.sura ? here.page : '';
 
   const el = (tag, props, ...children) => {
@@ -30,6 +30,7 @@ function openMenu(groupIndex) {
   };
   const chevron = () => el('span', { className: 'menu-chev', innerHTML: CHEVRON });
   const lang = () => document.documentElement.lang;
+  const nameOf = book => (book.sura ? book.sura + '. ' : '') + book[lang()];
   const say = key => MENU[lang()][key];
 
   // «Понятно» или «2 из 9»; пока ничего не прочитано, пусто
@@ -59,7 +60,7 @@ function openMenu(groupIndex) {
 
   function topicItem(book) {
     const { read, total } = steps.count(book);
-    const row = el('div', { className: 'menu-row' }, link(book.page + '.html', book[lang()], book === here && !location.hash, state(read, total)));
+    const row = el('div', { className: 'menu-row' }, link(book.page + '.html', nameOf(book), book === here && !location.hash, state(read, total)));
     if (book.sura) return el('li', {}, row);
     const list = el('ul', { id: 'menu-' + book.page, className: 'menu-chapters' }, ...book.chapters.map(([id, ru, ky]) => el('li', {},
       link(book.page + '.html#' + id, lang() === 'ky' ? ky : ru, book === here && location.hash === '#' + id, state(steps.isRead(book.page + '#' + id) ? 1 : 0, 1)))));
@@ -75,7 +76,8 @@ function openMenu(groupIndex) {
     topics.replaceChildren(...GROUPS.map((g, i) => {
       const books = g.pages.map(name => PATH.find(b => b.page === name));
       const count = books.map(b => steps.count(b)).reduce((a, b) => ({ read: a.read + b.read, total: a.total + b.total }));
-      const list = el('ul', { id: 'menu-group-' + i, className: 'menu-topics' }, ...books.map(topicItem));
+      const list = el('ul', { id: 'menu-group-' + i, className: 'menu-topics' },
+        g.page && el('li', {}, link(g.page + '.html', say('suras'), page === g.page)), ...books.map(topicItem));
       const button = toggle({ className: 'menu-group' }, list, group === i,
         el('span', { className: 'row-text', textContent: g[lang()] }), state(count.read, count.total), chevron());
       button.onclick = () => { group = group === i ? -1 : i; renderTopics(list.id); };
@@ -94,8 +96,8 @@ function openMenu(groupIndex) {
     topics.hidden = Boolean(q);
     results.hidden = !q;
     if (!q) return;
-    const has = item => plain(item.ru + ' | ' + item.ky).includes(q);
-    const books = PATH.filter(has).map(b => [b.page + '.html', b[lang()], say('topic')]);
+    const has = item => plain((item.sura || '') + ' ' + item.ru + ' | ' + item.ky).includes(q);
+    const books = PATH.filter(has).map(b => [b.page + '.html', nameOf(b), say(b.sura ? 'sura' : 'topic')]);
     const chapters = steps.list.filter(s => !s.book.sura && has(s)).map(s => [s.href, s[lang()], s.book[lang()]]);
     const glossary = typeof GLOSSARY === 'undefined' ? [] : Object.entries(GLOSSARY);
     let words = glossary.filter(([, w]) => has({ ru: w.ru[0], ky: w.ky[0] }));

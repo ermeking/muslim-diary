@@ -46,6 +46,7 @@ const PLAIN = 'a, button, h1, h2, h3, blockquote, .sura, .ar, .tl, .note, .must,
 const topicName = text => text.replace(/\u200e/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const TOPICS = {};
 PATH.forEach(book => { TOPICS[topicName(book.ru)] = TOPICS[topicName(book.ky)] = book.page + '.html'; });
+TOPICS['суры'] = TOPICS['сүрөлөр'] = 'sury.html';
 TOPICS['мой дневник'] = TOPICS['менин күндөлүгүм'] = 'diary.html';
 
 function linkTopics() {
@@ -101,9 +102,9 @@ function linkTerms() {
   });
 }
 
-function openWord(id) {
+// Окошко с объяснением поверх страницы. id — слово из словаря, на него будет ссылка
+function openNote(title, text, id) {
   const lang = document.documentElement.lang;
-  const [title, text] = GLOSSARY[id][lang];
   const box = document.createElement('dialog');
   box.className = 'word';
   const add = (parent, tag, props) => parent.appendChild(Object.assign(document.createElement(tag), props));
@@ -111,7 +112,7 @@ function openWord(id) {
   add(box, 'p', { textContent: text });
   const row = add(box, 'div', {});
   add(row, 'button', { type: 'button', className: 'btn btn-small', textContent: UI[lang].close }).addEventListener('click', () => box.close());
-  add(row, 'a', { className: 'text-link', href: 'slova.html#' + id, textContent: UI[lang].dictionary });
+  if (id) add(row, 'a', { className: 'text-link', href: 'slova.html#' + id, textContent: UI[lang].dictionary });
   box.setAttribute('aria-labelledby', 'word-title');
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });
   box.addEventListener('close', () => box.remove());
@@ -121,10 +122,11 @@ function openWord(id) {
 }
 
 document.addEventListener('click', e => {
-  const link = e.target.closest?.('.term');
+  const link = e.target.closest?.('.term[data-word]');
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
   e.preventDefault();
-  openWord(link.dataset.word);
+  const id = link.dataset.word;
+  openNote(...GLOSSARY[id][document.documentElement.lang], id);
 });
 document.addEventListener('langchange', linkTerms);
 addEventListener('pageshow', linkTerms);

@@ -21,10 +21,10 @@ function renderSuras(focusId) {
   if (!list) return;
   const t = text();
   // Учат по одной: видны выученные суры и следующая за ними
-  const next = SURAS.find(s => progress.daysLeft(s.id) === null);
+  const next = SURAS.find(s => s.id === LEARN_ORDER.find(id => progress.daysLeft(id) === null));
   list.replaceChildren(...SURAS.filter(s => s === next || progress.daysLeft(s.id) !== null).map(sura => {
     const left = progress.daysLeft(sura.id);
-    const name = sura[document.documentElement.lang];
+    const name = sura.id + '. ' + sura[document.documentElement.lang];
     const row = el('li', { className: 'sura-row' }, el('div', {},
       el('h3', {}, el('a', { href: sura.href, textContent: name })),
       el('p', { className: 'small', textContent: suraState(left) })));

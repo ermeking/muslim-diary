@@ -22,7 +22,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font: 400 17px/1.5 "Literata", "Amiri", Georgia, serif; }
 a { color: inherit; }
 h1, h2 { font-weight: 500; margin: 0; }
@@ -48,7 +48,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="light"] .clean .scene-blur .scene-day { background-image: url(../img/day-phone-clean-blur.webp); }
 [data-theme="dark"] .clean .scene-blur .scene-night { background-image: url(../img/night-phone-clean-blur.webp); }
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 18px; }
+.top { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; padding: max(12px, env(safe-area-inset-top)) 12px 12px 18px; border-bottom: 1px solid transparent; transition: background-color .2s; }
+.scrolled .top { padding-bottom: 8px; margin-bottom: 4px; border-color: var(--line); background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 500; text-decoration: none; }
 .logo { display: block; flex: none; }
 .tools { display: flex; }
@@ -91,6 +92,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .note { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .sura { padding-bottom: 36px; }
 .sura .ar { margin: 28px 0 32px; font: 400 25px/1.95 "Amiri", "Scheherazade New", serif; }
+.sura-num { margin: 0 0 2px; color: var(--muted); }
+.sura-rows .num { width: 34px; }
+.list-title { margin: 32px 0 12px; }
+.intro + .about { margin-top: 26px; }
+.sura-rows + .about { margin-top: 44px; }
 .guide .sura p.ar { margin: 28px 0 32px; font-size: 25px; line-height: 1.95; }
 .guide .sura p.basmala { margin-bottom: -20px; }
 .about h2:not(:first-child) { margin-top: 30px; }
@@ -167,6 +173,7 @@ blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
 /* Слова с подсказкой: объяснение открывается поверх страницы, место в тексте не теряется */
 .topic { text-underline-offset: 4px; }
 .term { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.hard { margin-bottom: 34px; }
 .word { width: min(480px, calc(100% - 32px)); max-height: min(70vh, 560px); margin: auto; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); }
 .word::backdrop { background: rgba(20, 24, 34, .45); }
 .word h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
@@ -292,7 +299,7 @@ button.row { width: 100%; border-width: 1px 0 0; border-style: solid; background
 
 @media (min-width: 900px) {
   :root { --side: 64px; }
-  .top { padding: 24px var(--side); }
+  .top, .scrolled .top { padding: 16px var(--side); margin-bottom: 0; }
   .brand { gap: 12px; font-size: 18px; }
   #menu-btn { width: auto; padding: 0 0 0 12px; font-size: 17px; }
   #menu-btn span { display: inline; }
@@ -308,7 +315,12 @@ button.row { width: 100%; border-width: 1px 0 0; border-style: solid; background
   .reading { max-width: 564px; padding: 16px 0 80px var(--side); }
   .reading h1 { font-size: 42px; }
   .guide .sura { max-width: 500px; }
-  .guide .sura p.ar { font-size: 28px; }
+  .sura-num { margin: 0 0 2px; color: var(--muted); }
+.sura-rows .num { width: 34px; }
+.list-title { margin: 32px 0 12px; }
+.intro + .about { margin-top: 26px; }
+.sura-rows + .about { margin-top: 44px; }
+.guide .sura p.ar { font-size: 28px; }
   .guide .reading { max-width: 604px; }
   .guide h1 { font-size: 46px; }
   .guide h2 { font-size: 36px; }

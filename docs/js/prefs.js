@@ -21,6 +21,11 @@ function labelTheme() {
 
 applyTheme(prefs.get('theme') === 'dark' ? 'dark' : 'light');
 
+// Шапка закреплена сверху. Пока страница не прокручена, она прозрачная
+const markScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', markScrolled, { passive: true });
+addEventListener('pageshow', markScrolled);
+
 document.addEventListener('DOMContentLoaded', () => {
   labelTheme();
   document.getElementById('theme').addEventListener('click', () => {

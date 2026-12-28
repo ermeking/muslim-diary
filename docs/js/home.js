@@ -50,7 +50,7 @@ function render() {
 }
 
 document.addEventListener('langchange', render);
-document.querySelectorAll('[data-group]').forEach(row => row.addEventListener('click', () => openMenu(Number(row.dataset.group))));
+document.querySelectorAll('button[data-group]').forEach(row => row.addEventListener('click', () => openMenu(Number(row.dataset.group))));
 
 // На невысоком экране текст достал бы до путника: рисунок опускается ниже текста
 function fitScene() {

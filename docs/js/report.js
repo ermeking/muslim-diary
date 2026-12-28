@@ -47,7 +47,7 @@ function renderSuras() {
       : 'Выучена' + (day ? ' ' + dayText(day) : '') + (r ? ', повторена ' + r + ' ' + plural(r, 'раз', 'раза', 'раз') : '');
     const next = progress.daysLeft(s.id) === 0 ? (ky ? 'Кайталоо убактысы келди' : 'Пора повторить')
       : ky ? dayText(due, true) + ' кайталоо керек' : 'Повтор ' + dayText(due);
-    return el('li', {}, el('h3', { textContent: s[ky ? 'ky' : 'ru'] }),
+    return el('li', {}, el('h3', { textContent: s.id + '. ' + s[ky ? 'ky' : 'ru'] }),
       el('p', { className: 'small', textContent: done }), el('p', { className: 'small', textContent: next }));
   }));
 }
