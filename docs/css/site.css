@@ -297,6 +297,38 @@ button.row { width: 100%; border-width: 1px 0 0; border-style: solid; background
 .menu-choice button { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--line); border-radius: 22px; background: none; font-size: 16px; color: var(--ink); }
 .menu-choice [aria-pressed="true"] { border-color: var(--btn); background: var(--btn); color: var(--on-btn); font-weight: 500; }
 
+/* Счётчик зикра: js/counter.js */
+.counter { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 12px 0 calc(14px + env(safe-area-inset-bottom)); border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
+.counter[open] { display: flex; flex-direction: column; }
+html:has(.counter) { overflow: hidden; }
+#count-title { margin: 0; font-size: 20px; font-weight: 500; }
+.count-status { min-height: 26px; margin: 0 24px; color: var(--muted); text-align: center; }
+.count-tap { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 20px; width: 100%; padding: 12px 24px; border: 0; background: none; text-align: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.count-tap:hover { opacity: 1; }
+.count-tap:focus-visible { outline-offset: -6px; border-radius: 24px; }
+.count-phrase, .count-phrase span { display: block; }
+.count-phrase .ar { font: 400 44px/1.7 "Amiri", "Scheherazade New", serif; }
+.count-phrase .tl { font-size: 24px; line-height: 1.35; font-weight: 500; }
+.count-phrase .ru { margin-top: 4px; color: var(--muted); }
+.count-phrase.is-long { max-width: 560px; }
+.count-phrase.is-long .ar { font-size: 26px; }
+.count-phrase.is-long .tl { font-size: 18px; }
+.count-ring { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: min(52vw, 32vh, 240px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--bg) calc(100% - 9px), transparent calc(100% - 8px)), conic-gradient(var(--must) calc(var(--part) * 360deg), var(--line) 0); }
+.count-ring::after { content: attr(data-total); position: absolute; bottom: 20%; font-size: 16px; color: var(--muted); }
+.count-number { padding-bottom: 14px; font-size: 64px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.count-tap:active .count-ring { transform: scale(.97); }
+.count-finish { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.count-finish h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; font-weight: 500; }
+.count-finish h3:focus { outline: none; }
+.count-finish p { max-width: 420px; margin: 0 0 24px; color: var(--muted); }
+.count-foot { display: flex; justify-content: center; }
+@media (max-height: 480px) {
+  .count-tap { flex-direction: row; padding: 4px 24px; }
+  .count-phrase .ar { font-size: 36px; }
+  .count-ring { width: 130px; }
+  .count-number { font-size: 44px; }
+}
+
 @media (min-width: 900px) {
   :root { --side: 64px; }
   .top, .scrolled .top { padding: 16px var(--side); margin-bottom: 0; }
@@ -304,6 +336,8 @@ button.row { width: 100%; border-width: 1px 0 0; border-style: solid; background
   #menu-btn { width: auto; padding: 0 0 0 12px; font-size: 17px; }
   #menu-btn span { display: inline; }
   .menu { width: 440px; padding-top: 24px; }
+  .counter { width: 560px; height: min(720px, 92vh); margin: auto; border: 1px solid var(--line); border-radius: 24px; }
+  .counter::backdrop { background: rgba(20, 24, 34, .45); }
   .logo { width: 44px; height: 44px; }
   .home .hero { min-height: max(480px, calc(100vh - 212px)); }
   .hero h1 { max-width: 460px; font-size: 52px; }
