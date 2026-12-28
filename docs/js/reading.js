@@ -1,5 +1,7 @@
 const undo = {}; // записи до нажатия, чтобы можно было отменить
 
+const isKy = () => document.documentElement.lang === 'ky';
+
 function renderSura(section, focus) {
   const id = section.dataset.sura;
   const box = section.querySelector('.act');
@@ -10,7 +12,7 @@ function renderSura(section, focus) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-small' + (days === null ? ' btn-line' : '');
-    btn.textContent = days === null ? 'Выучил' : 'Повторить';
+    btn.textContent = TEXTS[isKy() ? 'ky' : 'ru'][days === null ? 'learn' : 'repeat'];
     btn.addEventListener('click', () => {
       undo[id] = { record: progress.all()[id] };
       progress.mark(id);
@@ -20,13 +22,14 @@ function renderSura(section, focus) {
   } else {
     const text = document.createElement('span');
     text.setAttribute('role', 'status');
-    text.textContent = 'Выучено, повтор через ' + days + ' ' + plural(days, 'день', 'дня', 'дней');
+    text.textContent = isKy() ? 'Жатталды, ' + days + ' күндөн кийин кайталоо'
+      : 'Выучено, повтор через ' + days + ' ' + plural(days, 'день', 'дня', 'дней');
     box.append(text);
     if (undo[id]) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'undo';
-      btn.textContent = 'Отменить';
+      btn.textContent = TEXTS[isKy() ? 'ky' : 'ru'].undo;
       btn.addEventListener('click', () => {
         progress.restore(id, undo[id].record);
         delete undo[id];
@@ -40,5 +43,6 @@ function renderSura(section, focus) {
 
 const renderAll = () => document.querySelectorAll('.sura').forEach(s => renderSura(s));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+document.addEventListener('langchange', renderAll);
 addEventListener('pageshow', renderAll);
 renderAll();

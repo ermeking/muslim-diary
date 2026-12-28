@@ -14,11 +14,38 @@ const FORMS = {
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref
 // Слово, которому посвящена вся страница, на ней не подсвечивается
-const OWN = { namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab'] };
+const OWN = { namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab'], uvazhenie: ['salawat'] };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
 const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done, .pager, .year, small';
 
+// Название темы в кавычках, например «Четыре мазхаба», ведёт на её страницу
+const topicName = text => text.replace(/\u200e/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const TOPICS = {};
+PATH.forEach(book => { TOPICS[topicName(book.ru)] = TOPICS[topicName(book.ky)] = book.page + '.html'; });
+
+function linkTopics() {
+  document.querySelectorAll('.reading section').forEach(section => {
+    const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(PLAIN)) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      for (const m of [...node.data.matchAll(/«([^«»]+)»/g)].reverse()) {
+        const page = TOPICS[topicName(m[1])];
+        if (!page || location.pathname.endsWith('/' + page)) continue;
+        const name = node.splitText(m.index + 1);
+        name.splitText(m[1].length);
+        const link = document.createElement('a');
+        link.className = 'topic';
+        link.href = page;
+        name.replaceWith(link);
+        link.append(name);
+      }
+    });
+  });
+}
+
 function linkTerms() {
+  linkTopics();
   const own = OWN[PATH.find(b => location.pathname.endsWith('/' + b.page + '.html'))?.page] || [];
   document.querySelectorAll('.reading section').forEach(section => {
     const used = new Set([...own, ...[...section.querySelectorAll('.term')].map(a => a.dataset.word)]);

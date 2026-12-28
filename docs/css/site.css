@@ -168,6 +168,7 @@ blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .video { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-bottom: 16px; padding: 12px 18px; border: 1.5px solid var(--line); border-radius: 16px; font-weight: 500; text-decoration: none; }
 .video::before { content: ""; flex: none; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: currentColor; }
 /* Слова с подсказкой: объяснение открывается поверх страницы, место в тексте не теряется */
+.topic { text-underline-offset: 4px; }
 .term { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .word { width: min(480px, calc(100% - 32px)); max-height: min(70vh, 560px); margin: auto; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); }
 .word::backdrop { background: rgba(20, 24, 34, .45); }
