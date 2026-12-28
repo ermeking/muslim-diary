@@ -45,6 +45,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="light"] .scene-blur .scene-day { background-image: url(../img/day-phone-blur.webp); }
 [data-theme="dark"] .scene-blur .scene-night { background-image: url(../img/night-phone-blur.webp); }
 
+/* Страницы о Пророке ﷺ и сподвижниках: фон без путника, чтобы фигуру не приняли за их изображение */
+[data-theme="light"] .clean .scene-blur .scene-day { background-image: url(../img/day-phone-clean-blur.webp); }
+[data-theme="dark"] .clean .scene-blur .scene-night { background-image: url(../img/night-phone-clean-blur.webp); }
+
 .top { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 18px; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 500; text-decoration: none; }
 .logo { display: block; flex: none; }
@@ -204,6 +208,8 @@ blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
   [data-theme="dark"] .read .scene > .scene-night { background-image: url(../img/night-wide-read.webp); }
   [data-theme="light"] .scene-blur .scene-day { background-image: url(../img/day-wide-blur.webp); }
   [data-theme="dark"] .scene-blur .scene-night { background-image: url(../img/night-wide-blur.webp); }
+  [data-theme="light"] .clean .scene > .scene-day { background-image: url(../img/day-wide-clean.webp); }
+  [data-theme="dark"] .clean .scene > .scene-night { background-image: url(../img/night-wide-clean.webp); }
   .read .scene-blur { display: none; }
   .read .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--shade) 580px, transparent 720px); }
 }
