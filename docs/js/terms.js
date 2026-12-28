@@ -1,6 +1,7 @@
 // Подсказки к словам. Первое в главе слово из «Основных слов» становится ссылкой, по нажатию
 // объяснение открывается поверх страницы. Объяснения лежат в glossary.js, здесь только формы слов.
 const FORMS = {
+  kursi: /аят(?:а|у|ом|е)? аль-курси|аятуль курси\p{L}*/iu, tasbih: /тасбих\p{L}*/iu, istighfar: /истигфар\p{L}*/iu,
   ayat: /аят\p{L}*/iu, sura: /сур(?:а|ы|у|е|ой|ам|ах|ами)?|сүрө(?!т)\p{L}*/iu, juz: /джуз\p{L}*/iu, tafsir: /тафсир\p{L}*/iu,
   transcription: /транскрипци\p{L}*/iu, hadith: /хадис\p{L}*/iu, isnad: /иснад\p{L}*/iu,
   // «Сунна» с большой буквы — путь Пророка ﷺ, с маленькой — степень действия
@@ -38,6 +39,7 @@ const OWN = {
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
   'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], dzhanaza: ['janazah'],
+  'zikr-dua': ['zikr', 'dua'], 'dua-den': ['dua', 'zikr'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
 const PLAIN = 'a, button, h1, h2, h3, blockquote, .sura, .ar, .tl, .note, .must, .done, .pager, .year, small';
