@@ -11,6 +11,24 @@ function el(tag, props, ...children) {
   return node;
 }
 
+function renderLearning() {
+  if (!$('learning')) return;
+  const lang = document.documentElement.lang;
+  const ui = UI[lang];
+  const { read, total } = steps.count();
+  $('learn-sum').textContent = isKy() ? 'Түшүнүктүү болгон бөлүмдөр: ' + total + ' ичинен ' + read + '.' : 'Понятно глав: ' + read + ' из ' + total + '.';
+  // Отдельная ветка «Девушкам и женщинам» видна, только если её открывали
+  $('learn-list').replaceChildren(...PATH.filter(b => !b.sura && (!b.side || steps.count(b).read)).map(b => {
+    const n = steps.count(b);
+    const state = n.read === n.total ? el('span', { className: 'ring on' }) : el('span', { className: 'row-count', textContent: ui.short(n.read, n.total) });
+    if (n.read === n.total) {
+      state.setAttribute('role', 'img');
+      state.setAttribute('aria-label', ui.read);
+    }
+    return el('li', {}, el('a', { className: 'row', href: b.page + '.html' }, el('span', { className: 'row-text', textContent: b[lang] }), state));
+  }));
+}
+
 function renderSuras() {
   const list = $('sura-list');
   if (!list) return;
@@ -83,6 +101,7 @@ function renderCopy() {
 }
 
 function render() {
+  renderLearning();
   renderSuras();
   renderWeek();
   renderQada();
@@ -95,7 +114,7 @@ function clean(file) {
   if (file?.app !== 'muslim-diary') return null;
   const isDay = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && new Date(parseDay(d)).toISOString().slice(0, 10) === d;
   const number = n => Number.isInteger(n) && n >= 0 && n <= 99999;
-  const out = { progress: {}, days: {}, qada: [0, 0, 0, 0, 0, 0] };
+  const out = { progress: {}, days: {}, qada: [0, 0, 0, 0, 0, 0], read: {} };
   for (const [id, r] of Object.entries(file.progress || {})) {
     if (!/^\d{1,3}$/.test(id) || !isDay(r?.due) || !number(r.count) || r.count < 1) continue;
     out.progress[id] = { due: r.due, count: r.count };
@@ -110,14 +129,17 @@ function clean(file) {
     if (typeof r.note === 'string' && r.note.trim()) record.note = r.note.slice(0, 5000);
     if (Object.keys(record).length) out.days[day] = record;
   }
+  for (const [key, day] of Object.entries(file.read || {})) {
+    if (/^[a-z-]+#[a-z0-9-]+$/.test(key) && isDay(day)) out.read[key] = day;
+  }
   if (Array.isArray(file.qada) && file.qada.length === 6 && file.qada.every(number)) out.qada = file.qada;
   return out;
 }
 
-const hasRecords = () => Object.keys(progress.all()).length > 0 || Object.keys(days.all()).length > 0 || qada.get().some(Boolean);
+const hasRecords = () => Object.keys(progress.all()).length > 0 || Object.keys(days.all()).length > 0 || qada.get().some(Boolean) || Object.keys(store.read('read', {})).length > 0;
 
 function restore(data) {
-  const saved = [progress.save(data.progress), store.write('days', data.days), qada.set(data.qada)].every(Boolean);
+  const saved = [progress.save(data.progress), store.write('days', data.days), qada.set(data.qada), store.write('read', data.read)].every(Boolean);
   incoming = null;
   week = 0;
   message = saved ? 'done' : 'fail';
@@ -129,7 +151,7 @@ $('prev')?.addEventListener('click', () => { week++; renderWeek(); });
 $('next')?.addEventListener('click', () => { week--; renderWeek(); });
 
 $('save').addEventListener('click', () => {
-  const data = { app: 'muslim-diary', version: 1, saved: addDays(0), progress: progress.all(), days: days.all(), qada: qada.get() };
+  const data = { app: 'muslim-diary', version: 1, saved: addDays(0), progress: progress.all(), days: days.all(), qada: qada.get(), read: store.read('read', {}) };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
   const link = el('a', { href: url, download: 'dnevnik-' + addDays(0) + '.json' });
   document.body.append(link);

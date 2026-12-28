@@ -1,16 +1,51 @@
+// Главная: приветствие новичку или «Продолжить», галочки и счёт у тем
 function render() {
   const t = applyLang();
-  const learned = SURAS.map(s => ({ ...s, days: progress.daysLeft(s.id) }))
-    .filter(s => s.days !== null)
-    .sort((a, b) => a.days - b.days);
-  document.getElementById('hero-new').hidden = learned.length > 0;
-  document.getElementById('hero-learner').hidden = learned.length === 0;
-  if (!learned.length) return;
-  const due = learned.filter(s => s.days === 0).length;
-  document.getElementById('due-text').textContent = t.status(due, learned[0].days);
-  document.getElementById('due-btn').textContent = t.btn(due);
-  document.getElementById('due-btn').href = learned[0].href;
-  document.getElementById('progress-text').textContent = t.learned(learned.map(s => s[document.documentElement.lang]));
+  const lang = document.documentElement.lang;
+  const ui = UI[lang];
+  const started = steps.started() || SURAS.some(s => progress.daysLeft(s.id) !== null);
+  document.getElementById('hero-new').hidden = started;
+  document.getElementById('hero-learner').hidden = !started;
+
+  const next = steps.resume();
+  const { read, total } = steps.count();
+  document.getElementById('again').textContent = next ? t.again : t.done;
+  document.getElementById('place').hidden = !next;
+  if (next) {
+    document.getElementById('place').textContent = next.book.sura ? next[lang]
+      : t.place.replace('{тема}', next.book[lang]).replace('{глава}', next[lang]);
+  }
+  const button = document.getElementById('resume');
+  button.href = next ? next.href : 'diary.html';
+  button.textContent = next ? t.resume : t.d2;
+  document.getElementById('progress-text').textContent = t.count.replace('{n}', read).replace('{всего}', total);
+
+  // Суры, которые сегодня пора повторить
+  const due = SURAS.filter(s => progress.daysLeft(s.id) === 0);
+  const box = document.getElementById('due');
+  box.hidden = !due.length;
+  box.replaceChildren(t.due, ...due.flatMap((s, i) => {
+    const link = document.createElement('a');
+    link.href = s.href;
+    link.textContent = s[lang];
+    return i ? [', ', link] : [link];
+  }));
+
+  document.querySelectorAll('.stage a.row').forEach(row => {
+    row.querySelectorAll('.row-count, .ring').forEach(el => el.remove());
+    const book = PATH.find(b => b.page + '.html' === row.getAttribute('href'));
+    const state = steps.count(book);
+    const done = state.total > 0 && state.read === state.total;
+    row.classList.toggle('is-read', done);
+    if (!state.read) return;
+    const mark = document.createElement('span');
+    mark.className = done ? 'ring on' : 'row-count';
+    if (done) {
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', ui.read);
+    } else mark.textContent = ui.short(state.read, state.total);
+    row.querySelector('.chev').before(mark);
+  });
 }
 
 document.addEventListener('langchange', render);

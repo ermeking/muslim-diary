@@ -1,0 +1,79 @@
+// Подсказки к словам. Первое в главе слово из «Основных слов» становится ссылкой, по нажатию
+// объяснение открывается поверх страницы. Объяснения лежат в glossary.js, здесь только формы слов.
+const FORMS = {
+  ayat: /аят\p{L}*/iu, sura: /сур(?:а|ы|у|е|ой|ам|ах|ами)?|сүрө(?!т)\p{L}*/iu, juz: /джуз\p{L}*/iu, tafsir: /тафсир\p{L}*/iu,
+  transcription: /транскрипци\p{L}*/iu, hadith: /хадис\p{L}*/iu, isnad: /иснад\p{L}*/iu,
+  // «Сунна» с большой буквы — путь Пророка ﷺ, с маленькой — степень действия
+  sunna: /Сунн(?:а|ы|у|е|ой)|Сунна\p{L}*/u, sunnat: /суннат\p{L}*|сунн(?:а|ы|у|е|ой)|сүннөт\p{L}*/u,
+  fard: /фарз\p{L}*|парз\p{L}*/iu, wajib: /ваджиб\p{L}*|важиб\p{L}*/iu, mustahab: /мустаха[бп]\p{L}*/iu, mubah: /мубах\p{L}*/iu,
+  makruh: /макрух\p{L}*|макүрөө\p{L}*/iu, haram: /харам\p{L}*|арам\p{L}*/iu, halal: /халял\p{L}*|адал(?!ат)\p{L}*/iu,
+  salah: /намаз\p{L}*/iu, rakaat: /ракаат\p{L}*|рекет\p{L}*/iu, ruku: /саджд\p{L}*|сажда\p{L}*|рукуу\p{L}*/iu,
+  qibla: /кибл\p{L}*|кыбы?л\p{L}*/iu, azan: /азан\p{L}*/iu, gusl: /гусл\p{L}*|гусул\p{L}*|даарат\p{L}*/iu,
+  dua: /дуа|дуба\p{L}*/iu, zikr: /зикр\p{L}*|зикир\p{L}*/iu, madhhab: /мазхаб\p{L}*/iu, awrah: /аврат\p{L}*/iu,
+  mahram: /махрам\p{L}*/iu, salawat: /ﷺ\u200e?|салават\p{L}*/iu,
+};
+// Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref
+// Слово, которому посвящена вся страница, на ней не подсвечивается
+const OWN = { namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab'] };
+const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
+const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done, .pager, .year, small';
+
+function linkTerms() {
+  const own = OWN[PATH.find(b => location.pathname.endsWith('/' + b.page + '.html'))?.page] || [];
+  document.querySelectorAll('.reading section').forEach(section => {
+    const used = new Set([...own, ...[...section.querySelectorAll('.term')].map(a => a.dataset.word)]);
+    const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(PLAIN)) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      for (let rest = node; rest;) {
+        const self = rest.parentElement.closest('.items li[id]')?.id;
+        let best = null;
+        for (const [id, pattern] of PATTERNS) {
+          if (used.has(id) || id === self || !GLOSSARY[id]) continue;
+          const m = pattern.exec(rest.data);
+          if (m && (!best || m.index + m[1].length < best.at)) best = { id, at: m.index + m[1].length, size: m[2].length };
+        }
+        if (!best) break;
+        used.add(best.id);
+        const word = rest.splitText(best.at);
+        rest = word.splitText(best.size);
+        const link = document.createElement('a');
+        link.className = 'term';
+        link.href = 'slova.html#' + best.id;
+        link.dataset.word = best.id;
+        word.replaceWith(link);
+        link.append(word);
+      }
+    });
+  });
+}
+
+function openWord(id) {
+  const lang = document.documentElement.lang;
+  const [title, text] = GLOSSARY[id][lang];
+  const box = document.createElement('dialog');
+  box.className = 'word';
+  const add = (parent, tag, props) => parent.appendChild(Object.assign(document.createElement(tag), props));
+  const heading = add(box, 'h2', { textContent: title, tabIndex: -1, id: 'word-title' });
+  add(box, 'p', { textContent: text });
+  const row = add(box, 'div', {});
+  add(row, 'button', { type: 'button', className: 'btn btn-small', textContent: UI[lang].close }).addEventListener('click', () => box.close());
+  add(row, 'a', { className: 'text-link', href: 'slova.html#' + id, textContent: UI[lang].dictionary });
+  box.setAttribute('aria-labelledby', 'word-title');
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+  heading.focus();
+}
+
+document.addEventListener('click', e => {
+  const link = e.target.closest?.('.term');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
+  e.preventDefault();
+  openWord(link.dataset.word);
+});
+document.addEventListener('langchange', linkTerms);
+addEventListener('pageshow', linkTerms);
+linkTerms();

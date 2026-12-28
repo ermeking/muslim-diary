@@ -79,6 +79,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chev { flex: none; opacity: .7; }
 .soon { flex: none; font-size: 14px; color: var(--muted); }
 .diary-text { margin: 0 0 22px; max-width: 560px; line-height: 1.55; }
+.hero .lead + .lead { margin-top: -12px; }
+.lead { max-width: 480px; }
+.place { margin: -12px 0 20px; font-size: 20px; line-height: 1.35; font-weight: 500; }
+.hero .btn { padding: 12px 32px; line-height: 1.3; text-align: center; }
+.how { margin: 0; padding: 0; list-style: none; max-width: 620px; }
+.how li { padding: 14px 0; border-top: 1px solid var(--line); }
+.stage + .stage { margin-top: 40px; }
+.stage h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.3; font-weight: 500; }
+.stage p { margin: 0 0 14px; color: var(--muted); }
+.girls { margin: 52px 12px 0; padding: 26px calc(var(--side) - 12px); border: 1.5px solid var(--gold); border-radius: 20px; }
 .foot { margin: 56px var(--side) 0; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
 .foot p { margin: 0 0 6px; max-width: 620px; }
 
@@ -99,8 +109,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reading h2 { margin-bottom: 12px; font-size: 28px; line-height: 1.15; letter-spacing: -.015em; }
 .reading h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; }
 /* Обязательное (фарз) зелёное, нарушения и запреты оранжевые */
-.guide { --num: #3b3f47; --must: #175143; --no: #763a00; --no-mark: #d97a00; --no-bg: rgba(245, 166, 35, .2); }
-[data-theme="dark"] .guide { --num: #e6e2d7; --must: #a6dcc6; --no: #ffd08a; --no-mark: #ffab2e; --no-bg: rgba(255, 171, 46, .08); }
+.guide, .home { --num: #3b3f47; --must: #175143; --no: #763a00; --no-mark: #d97a00; --no-bg: rgba(245, 166, 35, .2); }
+[data-theme="dark"] :is(.guide, .home) { --num: #e6e2d7; --must: #a6dcc6; --no: #ffd08a; --no-mark: #ffab2e; --no-bg: rgba(255, 171, 46, .08); }
 .hl { font-weight: 500; color: var(--must); }
 .hl-no { font-weight: 500; color: var(--no); }
 .req .num, .req h3 { color: var(--must); }
@@ -132,7 +142,7 @@ blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .guide .intro { margin: 0 0 8px; }
 .guide .note { margin-bottom: 12px; font-size: 15px; }
 /* Страница как книга: оглавление, главы и листание. Что видно, решает data-view (ставит book.js) */
-[data-view="toc"] :is(.crumbs, section, .go), [data-view="chapter"] :is(h1, .intro, .find, .none, .toc, .sources), [data-view="search"] :is(.crumbs, .toc, .pager, .go, section > p) { display: none; }
+[data-view="toc"] :is(.crumbs, section), [data-view="chapter"] :is(h1, .intro, .find, .none, .resume, .toc, .sources), [data-view="search"] :is(.crumbs, .resume, .toc, .done, .pager, section > p) { display: none; }
 .toc { margin-top: 22px; border-bottom: 1px solid var(--line); }
 .toc .row { min-height: 60px; padding: 14px 0; }
 .toc .row-title { font-size: 21px; }
@@ -145,6 +155,28 @@ blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .pager a { display: flex; flex-direction: column; min-height: 64px; padding: 14px 0; line-height: 1.35; font-weight: 500; text-decoration: none; }
 .pager .next { grid-column: 2; text-align: right; }
 .pager small { font-size: 15px; font-weight: 400; color: var(--muted); }
+.done { margin-top: 32px; }
+.done + .pager { margin-top: 24px; }
+.guide .done .btn, .guide .resume .btn { margin-top: 0; }
+.resume { margin: 20px 0 0; }
+.resume p { margin: 0 0 10px; color: var(--muted); }
+.read-mark { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0; font-weight: 500; }
+.read-mark .undo { margin-left: auto; font-size: 16px; font-weight: 400; }
+.is-read .chev { display: none; }
+.toc .ring, .rows .ring { width: 22px; height: 22px; }
+.row-count { flex: none; font-size: 15px; color: var(--muted); }
+.video { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-bottom: 16px; padding: 12px 18px; border: 1.5px solid var(--line); border-radius: 16px; font-weight: 500; text-decoration: none; }
+.video::before { content: ""; flex: none; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: currentColor; }
+/* Слова с подсказкой: объяснение открывается поверх страницы, место в тексте не теряется */
+.term { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.word { width: min(480px, calc(100% - 32px)); max-height: min(70vh, 560px); margin: auto; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); }
+.word::backdrop { background: rgba(20, 24, 34, .45); }
+.word h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+.word h2:focus { outline: none; }
+.word p { margin: 0 0 14px; color: var(--muted); }
+.word div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.word .btn { margin: 0; }
+@media (max-width: 899px) { .word { width: 100%; max-width: none; margin: auto 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; } }
 /* Основные слова */
 .find { display: block; width: 100%; height: 50px; margin: 4px 0 22px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 25px; background: transparent; color: inherit; font: inherit; -webkit-appearance: none; appearance: none; }
 .find::placeholder { color: var(--muted); opacity: 1; }
@@ -254,7 +286,8 @@ textarea::placeholder { color: inherit; opacity: .8; }
   .read .scene-blur { display: none; }
   .read .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--shade) 580px, transparent 720px); }
 }
+@media (min-width: 900px) { .girls { margin: 72px 24px 0; padding: 40px; } }
 @media (hover: hover) { a:hover, button:hover { opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scene-night { transition: none; } }
 /* Маленькие экраны: ссылки не ложатся на рисунок, разделы и так видны ниже */
-@media (max-height: 620px) and (max-width: 899px) { .hero .quick { display: none; } }
+@media (max-height: 620px) and (max-width: 899px) { .hero .quick { display: none; } .home .scene-blur { opacity: 1; } }

@@ -9,8 +9,8 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/site.css?v=14">
-<script src="js/prefs.js?v=14"></script>
+<link rel="stylesheet" href="css/site.css?v=15">
+<script src="js/prefs.js?v=15"></script>
 </head>
 <body class="read guide" data-view="toc">
 <div class="scene" aria-hidden="true"><div class="scene-day"></div><div class="scene-night"></div><div class="scene-blur"><div class="scene-day"></div><div class="scene-night"></div><div class="veil"></div></div></div>
@@ -29,6 +29,7 @@
 <input class="find" id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="Найти слово" aria-label="Найти слово" data-tp="find">
 <p class="none" id="none" role="status" data-t="none" hidden>Такого слова здесь пока нет.</p>
 
+<div class="resume"></div>
 <nav class="toc">
   <a class="row" href="#quran"><span class="row-text row-title" data-t="s4">Коран</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
   <a class="row" href="#hadis"><span class="row-text row-title" data-t="s21">Хадисы и Сунна</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
@@ -47,6 +48,7 @@
   <li id="tafsir"><h3 data-t="s17">Тафсир</h3><p data-t="s18">Толкование Корана. Учёные объясняют в нём смысл аятов и то, при каких событиях они ниспосланы. Перевод передаёт только смысл, поэтому трудные места лучше смотреть в тафсире.</p></li>
   <li id="transcription"><h3 data-t="s19">Транскрипция</h3><p data-t="s20">Арабские слова, записанные нашими буквами. Она помогает начать, но передаёт звуки не полностью. Со временем лучше учиться читать по-арабски.</p></li>
 </ul>
+<div class="done"></div>
 <nav class="pager">
   <a class="next" rel="next" href="#hadis"><small data-t="next">Следующая</small><span data-t="s21">Хадисы и Сунна</span></a>
 </nav>
@@ -63,6 +65,7 @@
   <li id="books"><h3 data-t="s34">Сборники хадисов</h3><p data-t="s35">Книги, в которых учёные собрали хадисы. Самые известные составили аль-Бухари и Муслим. Вместе с книгами Абу Дауда, ат-Тирмизи, ан-Насаи и Ибн Маджи их называют шестью книгами.</p></li>
   <li id="ref"><h3 data-t="s36">Как читать ссылку</h3><p data-t="s37">Запись «Муслим, 234» на нашем сайте значит, что хадис взят из сборника Муслима под номером 234.</p></li>
 </ul>
+<div class="done"></div>
 <nav class="pager">
   <a class="prev" rel="prev" href="#quran"><small data-t="prev">Предыдущая</small><span data-t="s4">Коран</span></a>
   <a class="next" rel="next" href="#rules"><small data-t="next">Следующая</small><span data-t="s38">Что обязательно, а что нет</span></a>
@@ -82,6 +85,7 @@
   <li id="haram"><h3 data-t="s55">Харам</h3><p><span class="hl-no" data-t="s56">Строго запрещённое.</span><span data-t="s57"> Например, воровство.</span></p></li>
   <li id="halal"><h3 data-t="s58">Халяль</h3><p data-t="s59">Дозволенное, противоположность хараму.</p></li>
 </ul>
+<div class="done"></div>
 <nav class="pager">
   <a class="prev" rel="prev" href="#hadis"><small data-t="prev">Предыдущая</small><span data-t="s21">Хадисы и Сунна</span></a>
   <a class="next" rel="next" href="#namaz"><small data-t="next">Следующая</small><span data-t="s60">Намаз и омовение</span></a>
@@ -100,6 +104,7 @@
   <li id="dua"><h3 data-t="s72">Дуа</h3><p data-t="s73">Просьба к Аллаху своими словами или словами из Корана и хадисов.</p></li>
   <li id="zikr"><h3 data-t="s74">Зикр</h3><p data-t="s75">Поминание Аллаха, например слова «Субхааналлаах».</p></li>
 </ul>
+<div class="done"></div>
 <nav class="pager">
   <a class="prev" rel="prev" href="#rules"><small data-t="prev">Предыдущая</small><span data-t="s38">Что обязательно, а что нет</span></a>
   <a class="next" rel="next" href="#other"><small data-t="next">Следующая</small><span data-t="s8">Другие слова</span></a>
@@ -114,14 +119,11 @@
   <li id="mahram"><h3 data-t="s80">Махрам</h3><p data-t="s81">Близкий родственник, с которым брак запрещён навсегда, например отец или брат.</p></li>
   <li id="salawat"><h3 data-t="s82">ﷺ‎</h3><p data-t="s83">Читается «Салляллааху ‘алейхи уа саллям»: да благословит его Аллах и приветствует. Так говорят после имени Пророка Мухаммада.</p></li>
 </ul>
+<div class="done"></div>
 <nav class="pager">
   <a class="prev" rel="prev" href="#namaz"><small data-t="prev">Предыдущая</small><span data-t="s60">Намаз и омовение</span></a>
 </nav>
 </section>
-
-<nav class="go">
-<a class="btn" href="wudu.html" data-t="s84">Дальше: омовение</a>
-</nav>
 
 <footer class="sources">
   <p data-t="s85">Мы сверяли текст по этим источникам:</p>
@@ -133,9 +135,15 @@
   <a href="https://daruliftabirmingham.co.uk/?p=35860" target="_blank" rel="noopener" data-t="s91">Дар аль-Ифта Бирмингем, степени</a>
 </footer>
 </main>
-<script src="js/texts-slova.js?v=14"></script>
-<script src="js/lang.js?v=14"></script>
-<script src="js/book.js?v=14"></script>
-<script src="js/words.js?v=14"></script>
+<script src="js/texts-slova.js?v=15"></script>
+<script src="js/lang.js?v=15"></script>
+<script src="js/store.js?v=15"></script>
+<script src="js/path.js?v=15"></script>
+<script src="js/steps.js?v=15"></script>
+<script src="js/glossary.js?v=15"></script>
+<script src="js/terms.js?v=15"></script>
+<script src="js/video.js?v=15"></script>
+<script src="js/book.js?v=15"></script>
+<script src="js/words.js?v=15"></script>
 </body>
 </html>
