@@ -37,6 +37,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scene-night { opacity: 0; transition: opacity .6s ease; }
 [data-theme="dark"] .scene-night { opacity: 1; }
 .scene-blur { opacity: var(--fade, 0); }
+.home .scene { transform: translateY(var(--shift, 0)); height: max(100vh, var(--scene-h, 0px)); height: max(100lvh, var(--scene-h, 0px)); }
 .read .scene-blur { opacity: 1; }
 .scene .veil { background: var(--veil); }
 /* Картинка каждой темы загружается только тогда, когда она нужна. */
@@ -62,6 +63,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-small { min-height: 46px; padding: 0 24px; border-radius: 23px; }
 
 .hero { min-height: max(480px, calc(100vh - 164px)); min-height: max(480px, calc(100svh - 164px)); padding: 44px var(--side) 0; }
+.home .hero { min-height: max(480px, calc(100vh - 164px), calc(var(--scene-h, 0px) - 164px)); min-height: max(480px, calc(100svh - 164px), calc(var(--scene-h, 0px) - 164px)); }
 .hero h1 { max-width: 330px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
 .lead { margin: 12px 0 24px; color: var(--muted); }
 .progress-text { margin: 22px 0 10px; font-size: 16px; color: var(--muted); }
@@ -259,7 +261,7 @@ textarea::placeholder { color: inherit; opacity: .8; }
   .top { padding: 24px var(--side); }
   .brand { gap: 12px; font-size: 18px; }
   .logo { width: 44px; height: 44px; }
-  .hero { min-height: max(480px, calc(100vh - 212px)); }
+  .home .hero { min-height: max(480px, calc(100vh - 212px)); }
   .hero h1 { max-width: 460px; font-size: 52px; }
   .lead { margin: 18px 0 30px; font-size: 19px; }
   .quick { column-gap: 36px; margin-top: 28px; }
@@ -290,5 +292,3 @@ textarea::placeholder { color: inherit; opacity: .8; }
 @media (min-width: 900px) { .girls { margin: 72px 24px 0; padding: 40px; } }
 @media (hover: hover) { a:hover, button:hover { opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scene-night { transition: none; } }
-/* Маленькие экраны: ссылки не ложатся на рисунок, разделы и так видны ниже */
-@media (max-height: 620px) and (max-width: 899px) { .hero .quick { display: none; } .home .scene-blur { opacity: 1; } }

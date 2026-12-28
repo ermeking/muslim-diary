@@ -46,14 +46,32 @@ function render() {
     } else mark.textContent = ui.short(state.read, state.total);
     row.querySelector('.chev').before(mark);
   });
+  fitScene();
 }
 
 document.addEventListener('langchange', render);
 
-const fade = () => document.documentElement.style.setProperty('--fade', Math.min(1, Math.max(0, scrollY / 140)));
+// На невысоком экране текст достал бы до путника: рисунок опускается ниже текста
+function fitScene() {
+  const hero = document.querySelector('.hero');
+  const items = [...hero.querySelectorAll('.quick, .btn, p')].filter(el => el.offsetParent);
+  const bottom = Math.max(...items.map(el => el.getBoundingClientRect().bottom)) + scrollY;
+  const height = innerWidth < 900 ? Math.min(bottom / .64, innerWidth * 2.6) : 0;
+  document.body.style.setProperty('--scene-h', Math.round(height) + 'px');
+  fade();
+}
+
+// Сначала вместе с текстом прокручивается опущенный рисунок, потом фон размывается
+function fade() {
+  const extra = Math.max(0, parseInt(document.body.style.getPropertyValue('--scene-h')) - innerHeight || 0);
+  document.body.style.setProperty('--shift', -Math.min(extra, Math.max(0, scrollY)) + 'px');
+  document.documentElement.style.setProperty('--fade', Math.min(1, Math.max(0, (scrollY - extra) / 140)));
+}
 addEventListener('scroll', fade, { passive: true });
 // Возврат кнопкой «Назад» или на следующий день: пересчитать прогресс
 addEventListener('pageshow', render);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+addEventListener('resize', fitScene);
+document.fonts?.ready.then(fitScene);
 render();
 fade();
