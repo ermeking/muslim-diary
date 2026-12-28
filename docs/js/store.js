@@ -1,22 +1,38 @@
-// Прогресс хранится только в браузере пользователя, регистрация не нужна.
-// Запись: { "1": { due: "2026-12-31", count: 1 } }, ключ — номер суры, due — день повтора.
+// Прогресс и записи дневника хранятся только в браузере пользователя, регистрация не нужна.
+const store = {
+  memory: {},
+  read(key, empty) {
+    if (key in this.memory) return this.memory[key];
+    try { return JSON.parse(localStorage.getItem('md.' + key)) ?? empty; } catch { return empty; }
+  },
+  // false — браузер не дал сохранить, запись останется только до закрытия страницы
+  write(key, data) {
+    try {
+      localStorage.setItem('md.' + key, JSON.stringify(data));
+      delete this.memory[key];
+      return true;
+    } catch { this.memory[key] = data; return false; }
+  },
+};
+
+// Суры, которые можно учить. id — номер суры в Коране
+const SURAS = [{ id: '1', href: 'fatiha.html', ru: 'Аль-Фатиха', ky: 'Фатиха сүрөсү' }];
+
+// md.progress: { "1": { due: "2026-12-31", count: 2, learned: "2026-12-23", repeats: ["2026-12-26"] } }
+// due — день повтора, count — «Выучил» и все повторы. У старых записей дат learned и repeats может не быть.
 const FIRST_REPEAT_DAYS = 3; // после «Выучил»
 const NEXT_REPEAT_DAYS = 5;  // после каждого «Повторить»
 
 const progress = {
-  memory: {},
-  all() {
-    try { return JSON.parse(localStorage.getItem('md.progress')) || {}; } catch { return this.memory; }
-  },
-  save(data) {
-    this.memory = data;
-    try { localStorage.setItem('md.progress', JSON.stringify(data)); } catch { /* останется до закрытия страницы */ }
-  },
+  all() { return store.read('progress', {}); },
+  save(data) { return store.write('progress', data); },
   // Нажали «Выучил» или «Повторить»
   mark(id) {
     const data = this.all();
-    const count = (data[id]?.count || 0) + 1;
-    data[id] = { due: addDays(count === 1 ? FIRST_REPEAT_DAYS : NEXT_REPEAT_DAYS), count };
+    const old = data[id];
+    data[id] = old
+      ? { ...old, due: addDays(NEXT_REPEAT_DAYS), count: old.count + 1, repeats: [...(old.repeats || []), addDays(0)] }
+      : { due: addDays(FIRST_REPEAT_DAYS), count: 1, learned: addDays(0) };
     this.save(data);
   },
   // Вернуть прежнюю запись после случайного нажатия
@@ -48,8 +64,8 @@ const progress = {
 })();
 
 // Дни считаются по местному календарю: повтор наступает в полночь, а не через 24 часа.
-function addDays(n) {
-  const d = new Date();
+function addDays(n, from) {
+  const d = from ? new Date(from + 'T12:00') : new Date();
   d.setDate(d.getDate() + n);
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 }

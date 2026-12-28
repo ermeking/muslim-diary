@@ -6,6 +6,7 @@ function applyLang() {
   document.title = t.title;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
   document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t[el.dataset.tp]; el.setAttribute('aria-label', el.placeholder); });
+  document.querySelectorAll('[data-tl]').forEach(el => el.setAttribute('aria-label', t[el.dataset.tl]));
   const btn = document.getElementById('lang');
   btn.textContent = t.lang;
   btn.setAttribute('aria-label', t.langl);

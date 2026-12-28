@@ -1,6 +1,3 @@
-// Суры, которые можно учить. Название берётся из текстов страницы.
-const SURAS = [{ id: '1', href: 'fatiha.html', name: 'a1t' }];
-
 function render() {
   const t = applyLang();
   const learned = SURAS.map(s => ({ ...s, days: progress.daysLeft(s.id) }))
@@ -13,7 +10,7 @@ function render() {
   document.getElementById('due-text').textContent = t.status(due, learned[0].days);
   document.getElementById('due-btn').textContent = t.btn(due);
   document.getElementById('due-btn').href = learned[0].href;
-  document.getElementById('progress-text').textContent = t.learned(learned.map(s => t[s.name]));
+  document.getElementById('progress-text').textContent = t.learned(learned.map(s => s[document.documentElement.lang]));
 }
 
 document.addEventListener('langchange', render);
