@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дневник мусульманина: учимся читать намаз</title>
+<meta name="description" content="Помощь тем, кто начинает читать намаз: шаг за шагом, с самого начала, без регистрации.">
+<meta name="theme-color" content="#f1f1ec">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/prefs.js"></script>
+</head>
+<body class="home">
+<div class="scene" aria-hidden="true"><div class="scene-day"></div><div class="scene-night"></div><div class="scene-blur"><div class="scene-day"></div><div class="scene-night"></div><div class="veil"></div></div></div>
+<header class="top" id="top">
+  <a class="brand" href="#top"><svg aria-hidden="true" width="40" height="40" viewBox="284 218 456 456" class="logo"><mask id="logo-mask" maskUnits="userSpaceOnUse" x="240" y="180" width="540" height="540"><rect x="240" y="180" width="540" height="540" fill="#fff"/><path d="M515 332Q560 340 583 365Q606 340 651 332L667 345H671L699 403L609 435C597 440 599 450 590 450H577C568 450 570 440 558 435L468 403L496 345H500Z" transform="translate(-424.8 -172.8) scale(1.6)" fill="#000" stroke="#000" stroke-width="31.9" stroke-linejoin="round"/></mask><path d="M515 229A218 218 0 1 0 729 457A187.8 187.8 0 1 1 515 229Z" stroke="var(--gold)" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#logo-mask)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-424.8 -172.8) scale(1.6)" stroke-width="11.88"><path d="M515 332L490 393Q548 399 583 433Q618 399 676 393L651 332Q606 340 583 365Q560 340 515 332ZM583 365V433" stroke="var(--gold)"/><path d="M500 345L496 345L468 403L558 435C570 440 568 450 577 450H590C599 450 597 440 609 435L699 403L671 345L667 345" stroke="var(--green)"/></g><path d="M583 264Q588 288 611 292Q588 296 583 320Q578 296 555 292Q578 288 583 264Z" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-300.5 -140.0) scale(1.5)" stroke-width="12.67" stroke="var(--gold)"/></svg><span data-t="name">Дневник мусульманина</span></a>
+  <span class="tools">
+    <button type="button" class="icon-btn" id="lang" aria-label="Язык: русский. Переключить на кыргызский">Рус</button>
+    <button type="button" class="icon-btn" id="theme" aria-label="Включить тёмную тему"><svg class="i-sun" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="i-moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+  </span>
+</header>
+<main>
+  <section class="hero">
+    <div id="hero-new">
+      <h1 data-t="h1">Учимся читать намаз</h1>
+      <p class="lead" data-t="sub">Шаг за шагом, с самого начала</p>
+      <a class="btn" href="fatiha.html" data-t="go">Начать</a>
+    </div>
+    <div id="hero-learner" hidden>
+      <h1 data-t="h1b">Ас-саляму алейкум</h1>
+      <p class="lead" id="due-text"></p>
+      <a class="btn" id="due-btn" href="fatiha.html"></a>
+      <p class="progress-text" id="progress-text"></p>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <nav class="quick">
+      <a href="#learn" data-t="n1">Учиться</a>
+      <a href="#about" data-t="n2">Об исламе</a>
+      <a href="#diary" data-t="n3">Дневник</a>
+    </nav>
+  </section>
+  <section class="block" id="learn">
+    <h2 data-t="s1">С чего начать</h2>
+    <ol class="rows">
+      <li><div class="row"><span class="num" aria-hidden="true">1</span><span class="row-text"><span class="row-title" data-t="a0t">Омовение</span><span class="row-sub" data-t="a0s">Как подготовиться к намазу</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+      <li><a class="row" href="fatiha.html"><span class="num" aria-hidden="true">2</span><span class="row-text"><span class="row-title" data-t="a1t">Аль-Фатиха</span><span class="row-sub" data-t="a1s">Первая сура, семь аятов</span></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li>
+      <li><div class="row"><span class="num" aria-hidden="true">3</span><span class="row-text"><span class="row-title" data-t="a2t">Порядок намаза</span><span class="row-sub" data-t="a2s">Что говорить и делать в каждом ракаате</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+    </ol>
+  </section>
+  <section class="block" id="about">
+    <h2 data-t="s2">Об исламе</h2>
+    <ul class="rows">
+      <li><div class="row"><span class="row-text"><span class="row-title" data-t="b0t">История религии</span><span class="row-sub" data-t="b0s">Коротко о том, как всё начиналось</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+      <li><div class="row"><span class="row-text"><span class="row-title" data-t="b1t">Пророк Мухаммад ﷺ</span><span class="row-sub" data-t="b1s">Короткая биография</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+      <li><div class="row"><span class="row-text"><span class="row-title" data-t="b2t">Сподвижники</span><span class="row-sub" data-t="b2s">Кто был рядом с Пророком ﷺ</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+      <li><div class="row"><span class="row-text"><span class="row-title" data-t="b3t">Четыре мазхаба</span><span class="row-sub" data-t="b3s">Почему их четыре и чем они похожи</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+      <li><div class="row"><span class="row-text"><span class="row-title" data-t="b4t">Сунниты и шииты</span><span class="row-sub" data-t="b4s">Почему мусульмане разделились</span></span><span class="soon" data-t="soon">Скоро</span></div></li>
+    </ul>
+  </section>
+  <section class="block" id="diary">
+    <h2 data-t="s3">Мой дневник</h2>
+    <div>
+      <p class="diary-text" data-t="d1">Выучили аят? Нажмите «Выучил». Через 3–5 дней сайт предложит его повторить, и так по кругу, чтобы аят не забылся.</p>
+      <a class="btn btn-line" href="fatiha.html" data-t="d2">Открыть Аль-Фатиху</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p data-t="f1">Мы следуем ханафитскому мазхабу.</p>
+  <p data-t="f2">Учиться можно без регистрации. Ваш прогресс хранится только на этом устройстве.</p>
+</footer>
+<script src="js/store.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
