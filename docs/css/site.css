@@ -119,33 +119,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .years div { flex: 1; min-width: 0; }
 .years h3 { margin: 0 0 4px; font-size: 19px; }
 .years p { margin: 0; color: var(--muted); }
-.fold-body > h3 { margin: 26px 0 8px; }
-.fold-body > h3:first-child { margin-top: 4px; }
+.guide section > h3 { margin: 26px 0 8px; }
+.guide section > h2 + h3, .guide .note + h3 { margin-top: 4px; }
 blockquote { margin: 4px 0 18px; padding-left: 16px; border-left: 2px solid var(--line); }
 blockquote p { margin: 0; }
 blockquote footer { margin-top: 6px; font-size: 15px; color: var(--muted); }
-.fold-body > p, .step-body > p, .sources p { margin: 0 0 16px; color: var(--muted); }
+.guide section > p:not(.note), .step-body > p, .sources p { margin: 0 0 16px; color: var(--muted); }
 .guide .intro { margin: 0 0 8px; }
 .guide .note { margin-bottom: 12px; font-size: 15px; }
-/* Сворачиваемые разделы: закрытые заголовки служат содержанием страницы */
-.guide section { padding: 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
-.guide .note + section { margin-top: 22px; }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 5px 0 0; border: solid currentColor; border-width: 0 1.8px 1.8px 0; opacity: .7; transform: rotate(45deg); }
-[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
-.fold > summary { min-height: 62px; padding: 14px 0; }
-.guide .fold h2 { margin: 0; font-size: 22px; line-height: 1.25; }
-.fold-body { padding: 4px 0 32px; }
-.next { padding-top: 14px; border-top: 1px solid var(--line); }
+/* Страница как книга: оглавление, главы и листание. Что видно, решает data-view (ставит book.js) */
+[data-view="toc"] :is(.crumbs, section, .go), [data-view="chapter"] :is(h1, .intro, .find, .none, .toc, .sources), [data-view="search"] :is(.crumbs, .toc, .pager, .go, section > p) { display: none; }
+.toc { margin-top: 22px; border-bottom: 1px solid var(--line); }
+.toc .row { min-height: 60px; padding: 14px 0; }
+.toc .row-title { font-size: 21px; }
+.crumbs { display: flex; flex-wrap: wrap; margin: -8px 0 8px; font-size: 16px; color: var(--muted); }
+.crumbs a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.crumbs a + a::before { content: "›"; margin: 0 10px; }
+.guide h2 { font-size: 30px; }
+.guide h2:focus { outline: none; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; border-top: 1px solid var(--line); }
+.pager a { display: flex; flex-direction: column; min-height: 64px; padding: 14px 0; line-height: 1.35; font-weight: 500; text-decoration: none; }
+.pager .next { grid-column: 2; text-align: right; }
+.pager small { font-size: 15px; font-weight: 400; color: var(--muted); }
 /* Основные слова */
 .find { display: block; width: 100%; height: 50px; margin: 4px 0 22px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 25px; background: transparent; color: inherit; font: inherit; -webkit-appearance: none; appearance: none; }
 .find::placeholder { color: var(--muted); opacity: 1; }
 .none { margin: 0 0 22px; }
-.items li[id] { padding: 0; scroll-margin-top: 8px; }
-.items summary { min-height: 52px; padding: 11px 0; }
-.items summary h3 { margin: 0; }
-.items details > p { padding: 0 24px 16px 0; }
+.items li[id] { scroll-margin-top: 12px; }
+[data-view="search"] section { padding-bottom: 20px; }
+.guide[data-view="search"] h2 { margin-bottom: 8px; font-size: 17px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .list { list-style: none; margin: 0 0 16px; padding: 0; }
 .list li { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); line-height: 1.45; }
 .list .num { font-size: inherit; }
@@ -191,7 +193,7 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 
   .sura .ar { font-size: 28px; }
   .guide .reading { max-width: 604px; }
   .guide h1 { font-size: 46px; }
-  .guide .fold h2 { font-size: 25px; }
+  .guide h2 { font-size: 36px; }
   .guide p.ar { font-size: 26px; }
 }
 /* Широкая картинка. При чтении на компьютере фон не размыт: текст стоит слева от путника. */
@@ -205,7 +207,7 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 
   .read .scene-blur { display: none; }
   .read .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--shade) 580px, transparent 720px); }
 }
-@media (hover: hover) { a:hover, button:hover, summary:hover { opacity: .75; } }
+@media (hover: hover) { a:hover, button:hover { opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scene-night { transition: none; } }
 /* Маленькие экраны: ссылки не ложатся на рисунок, разделы и так видны ниже */
 @media (max-height: 620px) and (max-width: 899px) { .hero .quick { display: none; } }

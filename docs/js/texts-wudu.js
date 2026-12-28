@@ -140,7 +140,10 @@ const TEXTS = {
     "s137": "islam.uz, гусль",
     "s138": "azan.kz, женщинам",
     "s139": "Муслим, 335",
-    "s140": "SeekersGuidance"
+    "s140": "SeekersGuidance",
+    "home": "Главная",
+    "prev": "Предыдущая",
+    "next": "Следующая"
   },
   "ky": {
     "title": "Даарат жана гусул | Мусулмандын күндөлүгү",
@@ -282,6 +285,9 @@ const TEXTS = {
     "s137": "islam.uz, гусул",
     "s138": "azan.kz, аялдарга",
     "s139": "Муслим, 335",
-    "s140": "SeekersGuidance"
+    "s140": "SeekersGuidance",
+    "home": "Башкы бет",
+    "prev": "Мурунку",
+    "next": "Кийинки"
   }
 };

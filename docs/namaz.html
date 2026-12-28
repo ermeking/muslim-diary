@@ -9,10 +9,10 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/site.css?v=8">
-<script src="js/prefs.js?v=8"></script>
+<link rel="stylesheet" href="css/site.css?v=9">
+<script src="js/prefs.js?v=9"></script>
 </head>
-<body class="read guide">
+<body class="read guide" data-view="toc">
 <div class="scene" aria-hidden="true"><div class="scene-day"></div><div class="scene-night"></div><div class="scene-blur"><div class="scene-day"></div><div class="scene-night"></div><div class="veil"></div></div></div>
 <header class="top" id="top">
   <a class="brand" href="index.html"><svg aria-hidden="true" width="40" height="40" viewBox="284 218 456 456" class="logo"><mask id="logo-mask" maskUnits="userSpaceOnUse" x="240" y="180" width="540" height="540"><rect x="240" y="180" width="540" height="540" fill="#fff"/><path d="M515 332Q560 340 583 365Q606 340 651 332L667 345H671L699 403L609 435C597 440 599 450 590 450H577C568 450 570 440 558 435L468 403L496 345H500Z" transform="translate(-424.8 -172.8) scale(1.6)" fill="#000" stroke="#000" stroke-width="31.9" stroke-linejoin="round"/></mask><path d="M515 229A218 218 0 1 0 729 457A187.8 187.8 0 1 1 515 229Z" stroke="var(--gold)" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#logo-mask)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-424.8 -172.8) scale(1.6)" stroke-width="11.88"><path d="M515 332L490 393Q548 399 583 433Q618 399 676 393L651 332Q606 340 583 365Q560 340 515 332ZM583 365V433" stroke="var(--gold)"/><path d="M500 345L496 345L468 403L558 435C570 440 568 450 577 450H590C599 450 597 440 609 435L699 403L671 345L667 345" stroke="var(--green)"/></g><path d="M583 264Q588 288 611 292Q588 296 583 320Q578 296 555 292Q578 288 583 264Z" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-300.5 -140.0) scale(1.5)" stroke-width="12.67" stroke="var(--gold)"/></svg><span data-t="name">Дневник мусульманина</span></a>
@@ -22,12 +22,23 @@
   </span>
 </header>
 <main class="reading">
+<nav class="crumbs"><a href="index.html" data-t="home">Главная</a><a href="#" data-t="h">Порядок намаза</a></nav>
   <h1 data-t="h">Порядок намаза</h1>
   <p class="intro" data-t="sub">Разбираем два ракаата утреннего намаза, фаджра. Ракаат это одна часть намаза: стояние, поклон и два земных поклона.</p>
   <p class="note" data-t="pre">Текст предварительный, имам его ещё не проверял. Двойная гласная читается долго, знак ‘ обозначает букву «айн».</p>
-  <section id="before"><details class="fold">
-<summary><h2 data-t="p">Перед намазом</h2></summary>
-<div class="fold-body">
+
+<nav class="toc">
+  <a class="row" href="#before"><span class="row-text row-title" data-t="p">Перед намазом</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#first"><span class="row-text row-title" data-t="a">Первый ракаат</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#second"><span class="row-text row-title" data-t="b">Второй ракаат</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#end"><span class="row-text row-title" data-t="c">Завершение</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#rakats"><span class="row-text row-title" data-t="r">Сколько ракаатов в каждом намазе</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#must"><span class="row-text row-title" data-t="f">Что обязательно</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="row" href="#breaks"><span class="row-text row-title" data-t="x">Что нарушает намаз</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+</nav>
+
+<section id="before">
+    <h2 data-t="p">Перед намазом</h2>
     <ol class="list">
       <li><span class="num" aria-hidden="true">1</span><a href="wudu.html" data-t="pi0">Совершите омовение</a></li>
       <li><span class="num" aria-hidden="true">2</span><span data-t="pi1">Проверьте, что тело, одежда и место намаза чистые</span></li>
@@ -36,11 +47,12 @@
       <li><span class="num" aria-hidden="true">5</span><span data-t="pi4">Встаньте лицом к кибле, в сторону Каабы</span></li>
       <li><span class="num" aria-hidden="true">6</span><span data-t="pi5">Решите в сердце, какой намаз вы совершаете ради Аллаха</span></li>
     </ol>
-</div>
-</details></section>
-  <section id="first"><details class="fold">
-<summary><h2 data-t="a">Первый ракаат</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="next" rel="next" href="#first"><small data-t="next">Следующая</small><span data-t="a">Первый ракаат</span></a>
+</nav>
+</section>
+  <section id="first">
+    <h2 data-t="a">Первый ракаат</h2>
     <ol class="list" start="1">
       <li class="step req"><span class="num" aria-hidden="true">1</span><div class="step-body">
         <div class="step-head"><h3 data-t="s1t">Начальный такбир</h3></div>
@@ -112,11 +124,13 @@
         <p data-t="s9s">Со словами «Аллааху акбар» сделайте ещё один такой же поклон и снова скажите «Субхаана раббияль-а‘ляя».</p>
       </div></li>
     </ol>
-</div>
-</details></section>
-  <section id="second"><details class="fold">
-<summary><h2 data-t="b">Второй ракаат</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="prev" rel="prev" href="#before"><small data-t="prev">Предыдущая</small><span data-t="p">Перед намазом</span></a>
+  <a class="next" rel="next" href="#second"><small data-t="next">Следующая</small><span data-t="b">Второй ракаат</span></a>
+</nav>
+</section>
+  <section id="second">
+    <h2 data-t="b">Второй ракаат</h2>
     <ol class="list" start="10">
       <li class="step"><span class="num" aria-hidden="true">10</span><div class="step-body">
         <div class="step-head"><h3 data-t="s10t">Встаньте</h3></div>
@@ -136,11 +150,13 @@
         <p data-t="s12s">Повторите шаги с 5 по 9: поясной поклон, выпрямление и два земных поклона.</p>
       </div></li>
     </ol>
-</div>
-</details></section>
-  <section id="end"><details class="fold">
-<summary><h2 data-t="c">Завершение</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="prev" rel="prev" href="#first"><small data-t="prev">Предыдущая</small><span data-t="a">Первый ракаат</span></a>
+  <a class="next" rel="next" href="#end"><small data-t="next">Следующая</small><span data-t="c">Завершение</span></a>
+</nav>
+</section>
+  <section id="end">
+    <h2 data-t="c">Завершение</h2>
     <ol class="list" start="13">
       <li class="step req"><span class="num" aria-hidden="true">13</span><div class="step-body">
         <div class="step-head"><h3 data-t="s13t">Ташаххуд</h3></div>
@@ -172,11 +188,13 @@
         <p class="ru" data-t="w_sa">Мир вам и милость Аллаха</p>
       </div></li>
     </ol>
-</div>
-</details></section>
-  <section id="rakats"><details class="fold">
-<summary><h2 data-t="r">Сколько ракаатов в каждом намазе</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="prev" rel="prev" href="#second"><small data-t="prev">Предыдущая</small><span data-t="b">Второй ракаат</span></a>
+  <a class="next" rel="next" href="#rakats"><small data-t="next">Следующая</small><span data-t="r">Сколько ракаатов в каждом намазе</span></a>
+</nav>
+</section>
+  <section id="rakats">
+    <h2 data-t="r">Сколько ракаатов в каждом намазе</h2>
     <p data-t="r0">Фарз обязателен для каждого мусульманина. Сунну тоже старайтесь читать, Пророк ﷺ её не оставлял.</p>
     <table class="rakats">
       <thead><tr><th scope="col" data-t="h0">Намаз</th><th scope="col" data-t="h1">Сунна до</th><th scope="col" data-t="h2">Фарз</th><th scope="col" data-t="h3">Сунна после</th></tr></thead>
@@ -190,11 +208,13 @@
     </table>
     <p data-t="r1">В третьем и четвёртом ракаатах фарза читают только Аль-Фатиху, без короткой суры. Если ракаатов больше двух, после второго садятся, читают только ташаххуд и встают.</p>
     <p data-t="r2">После сунны намаза Иша читают ещё витр, три ракаата. Он обязателен степенью ниже (ваджиб), и порядок у него немного другой.</p>
-</div>
-</details></section>
-  <section id="must"><details class="fold">
-<summary><h2 data-t="f">Что обязательно</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="prev" rel="prev" href="#end"><small data-t="prev">Предыдущая</small><span data-t="c">Завершение</span></a>
+  <a class="next" rel="next" href="#must"><small data-t="next">Следующая</small><span data-t="f">Что обязательно</span></a>
+</nav>
+</section>
+  <section id="must">
+    <h2 data-t="f">Что обязательно</h2>
     <p data-t="f0">Без этих шести действий (фарз) намаз недействителен, и его нужно прочитать заново.</p>
     <ul class="must-list">
       <li><span data-t="fi0">Начальный такбир</span></li>
@@ -205,11 +225,13 @@
       <li><span data-t="fi5">Последнее сидение, в котором читают ташаххуд</span></li>
     </ul>
     <p data-t="f1">Аль-Фатиха, короткая сура и ташаххуд обязательны степенью ниже (ваджиб). Если вы случайно забыли что-то из этого, прочитайте в конце ташаххуд, скажите салям направо, сделайте два земных поклона, снова прочитайте ташаххуд, салават и дуа и завершите намаз салямом.</p>
-</div>
-</details></section>
-  <section id="breaks"><details class="fold">
-<summary><h2 data-t="x">Что нарушает намаз</h2></summary>
-<div class="fold-body">
+<nav class="pager">
+  <a class="prev" rel="prev" href="#rakats"><small data-t="prev">Предыдущая</small><span data-t="r">Сколько ракаатов в каждом намазе</span></a>
+  <a class="next" rel="next" href="#breaks"><small data-t="next">Следующая</small><span data-t="x">Что нарушает намаз</span></a>
+</nav>
+</section>
+  <section id="breaks">
+    <h2 data-t="x">Что нарушает намаз</h2>
     <p data-t="x0">Если что-то из этого случилось, намаз нужно начать заново.</p>
     <ul class="no-list">
       <li><span data-t="xi0">Разговор, даже по забывчивости</span></li>
@@ -222,10 +244,12 @@
       <li><span data-t="xi7">Нарушилось омовение</span></li>
       <li><span data-t="xi8">Обморок или потеря рассудка</span></li>
     </ul>
-</div>
-</details></section>
+<nav class="pager">
+  <a class="prev" rel="prev" href="#must"><small data-t="prev">Предыдущая</small><span data-t="f">Что обязательно</span></a>
+</nav>
+</section>
 
-<nav class="next">
+<nav class="go">
     <a class="btn" href="fatiha.html" data-t="nx">Учить Аль-Фатиху</a>
 </nav>
   <footer class="sources">
@@ -235,8 +259,8 @@
     <a href="https://azan.kz/namaz/rijaal/sifah-al-salah" target="_blank" rel="noopener">azan.kz</a>
   </footer>
 </main>
-<script src="js/texts-namaz.js?v=8"></script>
-<script src="js/lang.js?v=8"></script>
-<script src="js/fold.js?v=8"></script>
+<script src="js/texts-namaz.js?v=9"></script>
+<script src="js/lang.js?v=9"></script>
+<script src="js/book.js?v=9"></script>
 </body>
 </html>

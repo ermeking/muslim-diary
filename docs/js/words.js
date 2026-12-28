@@ -4,21 +4,22 @@ const plain = s => s.toLowerCase().replace(/[ёүөң]/g, c => ({ ё: 'е', ү: 
 const textOf = root => plain(Object.values(TEXTS).map(t =>
   [root, ...root.querySelectorAll('[data-t]')].filter(el => el.dataset.t).map(el => t[el.dataset.t]).join('')).join(' | '));
 const words = [...document.querySelectorAll('.items li[id]')].map(li => ({
-  li, title: textOf(li.querySelector('summary')), text: textOf(li.querySelector('details > p')),
+  li, title: textOf(li.querySelector('h3')), text: textOf(li.querySelector('p')),
 }));
 
 function search() {
   const q = plain(find.value).trim();
   let found = words.filter(w => w.title.includes(q));
   if (q && !found.length) found = words.filter(w => w.text.includes(q));
-  words.forEach(w => {
-    w.li.hidden = !found.includes(w);
-    w.li.firstElementChild.open = Boolean(q) && found.length <= 3 && found.includes(w);
-  });
-  document.querySelectorAll('.reading section').forEach(section => {
-    section.hidden = !section.querySelector('.items li:not([hidden])');
-    section.firstElementChild.open = Boolean(q);
-  });
+  words.forEach(w => { w.li.hidden = !found.includes(w); });
+  chapters.forEach(s => { s.hidden = !s.querySelector('.items li:not([hidden])'); });
   document.getElementById('none').hidden = found.length > 0;
+  show(q ? 'search' : 'toc');
 }
 find.addEventListener('input', search);
+// При переходе в главу поиск сбрасывается, чтобы в ней были видны все слова
+document.addEventListener('pagechange', () => {
+  find.value = '';
+  words.forEach(w => { w.li.hidden = false; });
+  document.getElementById('none').hidden = true;
+});
