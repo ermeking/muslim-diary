@@ -1,4 +1,4 @@
-// Главная: приветствие новичку или «Продолжить», галочки и счёт у тем
+// Главная: приветствие новичку или «Продолжить», галочки и счёт у групп тем
 function render() {
   const t = applyLang();
   const lang = document.documentElement.lang;
@@ -31,30 +31,31 @@ function render() {
     return i ? [', ', link] : [link];
   }));
 
-  document.querySelectorAll('.stage a.row').forEach(row => {
+  document.getElementById('how').hidden = started;
+  document.querySelectorAll('[data-group]').forEach(row => {
     row.querySelectorAll('.row-count, .ring').forEach(el => el.remove());
-    const book = PATH.find(b => b.page + '.html' === row.getAttribute('href'));
-    const state = steps.count(book);
-    const done = state.total > 0 && state.read === state.total;
-    row.classList.toggle('is-read', done);
-    if (!state.read) return;
+    const counts = GROUPS[row.dataset.group].pages.map(name => steps.count(PATH.find(b => b.page === name)));
+    const done = counts.reduce((sum, c) => sum + c.read, 0);
+    const all = counts.reduce((sum, c) => sum + c.total, 0);
+    if (!done) return;
     const mark = document.createElement('span');
-    mark.className = done ? 'ring on' : 'row-count';
-    if (done) {
+    mark.className = done === all ? 'ring on' : 'row-count';
+    if (done === all) {
       mark.setAttribute('role', 'img');
       mark.setAttribute('aria-label', ui.read);
-    } else mark.textContent = ui.short(state.read, state.total);
+    } else mark.textContent = ui.short(done, all);
     row.querySelector('.chev').before(mark);
   });
   fitScene();
 }
 
 document.addEventListener('langchange', render);
+document.querySelectorAll('[data-group]').forEach(row => row.addEventListener('click', () => openMenu(Number(row.dataset.group))));
 
 // На невысоком экране текст достал бы до путника: рисунок опускается ниже текста
 function fitScene() {
   const hero = document.querySelector('.hero');
-  const items = [...hero.querySelectorAll('.quick, .btn, p')].filter(el => el.offsetParent);
+  const items = [...hero.querySelectorAll('.btn, p')].filter(el => el.offsetParent);
   const bottom = Math.max(...items.map(el => el.getBoundingClientRect().bottom)) + scrollY;
   const height = innerWidth < 900 ? Math.min(bottom / .64, innerWidth * 2.6) : 0;
   document.body.style.setProperty('--scene-h', Math.round(height) + 'px');
