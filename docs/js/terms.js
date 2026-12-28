@@ -33,6 +33,8 @@ const FORMS = {
   suhur: /сухур\p{L}*|саарлы[кг]\p{L}*/iu, iftar: /ифтар\p{L}*|ооз ач\p{L}*/iu, kaffara: /каффар\p{L}*/iu,
   fidya: /фидь\p{L}*|фидия\p{L}*/iu, itikaf: /итикаф\p{L}*|этикаф\p{L}*/iu, fitr: /фитр-садак\p{L}*|битир садага\p{L}*/iu,
   nikah: /никях\p{L}*|нике(?!л)\p{L}*/iu, riba: /риб(?:ы|у|е|ой)|риба\p{L}*/iu,
+  sadaqa: /садак(?:а|и|у|е|ой)|садага\p{L}*/iu, nisab: /ниса[бп]\p{L}*/iu,
+  umrah: /умр(?:а|у|ы|е|ой)?|умра\p{L}*/iu, ihram: /ихрам\p{L}*/iu, tawaf: /таваф\p{L}*/iu,
   janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
@@ -42,10 +44,22 @@ const OWN = {
   namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab', 'imam'],
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
-  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], halal: ['halal', 'haram'], dzhanaza: ['janazah'],
+  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], ramadan: ['ramadan'], halal: ['halal', 'haram'],
+  zakyat: ['zakat', 'sadaqa'], hadzh: ['hajj', 'umrah', 'ihram'], dzhanaza: ['janazah'],
   'zikr-dua': ['zikr', 'dua'], 'dua-den': ['dua', 'zikr'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
+// «Фитр-садака» — отдельное слово, «садака» внутри него не подсвечивается
+const NOT_AFTER = { sadaqa: /(?:фитр-|битир\s)$/iu };
+function findTerm(id, pattern, text) {
+  for (let from = 0; ;) {
+    const m = pattern.exec(text.slice(from));
+    if (!m) return null;
+    const at = from + m.index + m[1].length;
+    if (!NOT_AFTER[id]?.test(text.slice(0, at))) return { id, at, size: m[2].length };
+    from = at + m[2].length;
+  }
+}
 const PLAIN = 'a, button, h1, h2, h3, blockquote, .sura, .ar, .tl, .note, .must, .done, .pager, .year, small';
 
 // Название темы в кавычках, например «Четыре мазхаба», ведёт на её страницу
@@ -91,8 +105,8 @@ function linkTerms() {
         let best = null;
         for (const [id, pattern] of PATTERNS) {
           if (used.has(id) || id === self || !GLOSSARY[id]) continue;
-          const m = pattern.exec(rest.data);
-          if (m && (!best || m.index + m[1].length < best.at)) best = { id, at: m.index + m[1].length, size: m[2].length };
+          const found = findTerm(id, pattern, rest.data);
+          if (found && (!best || found.at < best.at)) best = found;
         }
         if (!best) break;
         used.add(best.id);
