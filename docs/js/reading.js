@@ -41,7 +41,25 @@ function renderSura(section, focus) {
   if (focus) box.querySelector('button')?.focus({ preventScroll: true });
 }
 
-const renderAll = () => document.querySelectorAll('.sura').forEach(s => renderSura(s));
+// Ссылка на следующую тему пути, как в конце других страниц
+function renderPager() {
+  const lang = isKy() ? 'ky' : 'ru';
+  const next = steps.nextBook(PATH.find(b => location.pathname.endsWith('/' + b.page + '.html')));
+  const link = document.createElement('a');
+  link.className = 'next';
+  link.href = next ? next.page + '.html' : 'index.html#path';
+  const label = document.createElement('small');
+  label.textContent = next ? UI[lang].nextBook : '';
+  const name = document.createElement('span');
+  name.textContent = next ? next[lang] : UI[lang].all;
+  link.append(label, name);
+  document.getElementById('pager').replaceChildren(link);
+}
+
+const renderAll = () => {
+  document.querySelectorAll('.sura').forEach(s => renderSura(s));
+  renderPager();
+};
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
 document.addEventListener('langchange', renderAll);
 addEventListener('pageshow', renderAll);

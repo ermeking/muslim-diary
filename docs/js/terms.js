@@ -7,7 +7,7 @@ const FORMS = {
   sunna: /Сунн(?:а|ы|у|е|ой)|Сунна\p{L}*/u, sunnat: /суннат\p{L}*|сунн(?:а|ы|у|е|ой)|сүннөт\p{L}*/u,
   fard: /фарз\p{L}*|парз\p{L}*/iu, wajib: /ваджиб\p{L}*|важиб\p{L}*/iu, mustahab: /мустаха[бп]\p{L}*/iu, mubah: /мубах\p{L}*/iu,
   makruh: /макрух\p{L}*|макүрөө\p{L}*/iu, haram: /харам\p{L}*|арам\p{L}*/iu, halal: /халял\p{L}*|адал(?!ат| эмгек)\p{L}*/iu,
-  salah: /намаз\p{L}*/iu, rakaat: /ракаат\p{L}*|рекет\p{L}*/iu, ruku: /саджд\p{L}*|сажда\p{L}*|рукуу\p{L}*/iu,
+  salah: /намаз\p{L}*/iu, rakaat: /ракаат\p{L}*|рекет\p{L}*/iu, sahw: /саджд\p{L} сахв|сахв сажда\p{L}*/iu, ruku: /саджд(?!\p{L} сахв)\p{L}*|сажда\p{L}*|рукуу\p{L}*/iu,
   qibla: /кибл\p{L}*|кыбы?л\p{L}*/iu, azan: /азан\p{L}*/iu, gusl: /гусл\p{L}*|гусул\p{L}*|даарат\p{L}*/iu,
   dua: /дуа|дуба\p{L}*/iu, zikr: /зикр\p{L}*|зикир\p{L}*/iu, madhhab: /мазхаб\p{L}*/iu, awrah: /аврат\p{L}*/iu,
   mahram: /махрам\p{L}*/iu, salawat: /ﷺ\u200e?|салават\p{L}*/iu,
@@ -23,6 +23,12 @@ const FORMS = {
   juma: /джум(?:а|ы|у|е)|жума намаз\p{L}*/iu, imam: /имам(?:а|у|ы|ом|е|ов|дан|дын|га|ды|дар\p{L}*)?/iu,
   sahabi: /сподвижни\p{L}*|сахаб\p{L}*/iu, hijra: /хиджр\p{L}*|хижрат\p{L}*/iu, caliph: /халиф\p{L}*/iu,
   hijab: /хиджаб\p{L}*|хижаб\p{L}*/iu, alayhi: /‘алейхис-саляям/iu, radiya: /радыйаллааху ‘анх\p{L}*/iu, rahima: /рахимахуллаах/iu,
+  niyyah: /намерени\p{L}*|ният\p{L}*|ниет\p{L}*/iu, takbir: /такбир\p{L}*/iu,
+  // по-кыргызски «саны» значит «число», поэтому этой формы здесь нет
+  sana: /сан(?:а|у|ой)|сананы/iu, tashahhud: /ташаххуд\p{L}*|аттахият\p{L}*/iu, qunut: /кунут\p{L}*/iu,
+  jamaat: /джамаат\p{L}*|жамаат\p{L}*/iu, iqamah: /икамат\p{L}*|камат\p{L}*/iu, khutbah: /хутб\p{L}*|кутба\p{L}*/iu,
+  // «айт» по-кыргызски ещё и «скажи»
+  eid: /Айт намаз\p{L}*|(?:Орозо|Курман) айт(?:та|тын|та)?/u, tarawih: /таравих\p{L}*/iu, janazah: /джаназ\p{L}*|жаназа\p{L}*/iu,
 };
 // Эти слова сами по себе не подсвечиваются: mekka, sahih, daif, books, ref, allah, islam
 // Слово, которому посвящена вся страница, на ней не подсвечивается
@@ -31,6 +37,7 @@ const OWN = {
   namaz: ['salah', 'sunna'], 'pyat-namazov': ['salah', 'sunna'], wudu: ['gusl'], mazhab: ['madhhab', 'imam'],
   islam: ['shahada', 'iman'], uvazhenie: ['salawat', 'alayhi', 'radiya', 'rahima', 'imam'],
   prophet: ['prophet'], sahaba: ['sahabi', 'imam'], sunni: ['imam'], history: ['imam'],
+  'farz-sunna': ['salah', 'sunna'], kaza: ['qada'], ayt: ['eid'], taravih: ['tarawih'], dzhanaza: ['janazah'],
 };
 const PATTERNS = Object.entries(FORMS).map(([id, form]) => [id, new RegExp('(^|[^\\p{L}])(' + form.source + ')(?!\\p{L})', form.flags)]);
 const PLAIN = 'a, button, h1, h2, h3, blockquote, .ar, .tl, .note, .must, .done, .pager, .year, small';
